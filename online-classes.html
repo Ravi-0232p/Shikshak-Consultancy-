@@ -108,58 +108,45 @@
 </section>
 
 
-<section class="online-panel" id="whiteboard">
-  <h2>Live Collaborative Whiteboard</h2>
-  <p>Create a classroom board and share its room code with your student. Both of you can write and draw on the same board while connected.</p>
-  <div class="whiteboard-shell">
-    <div class="wb-top">
-      <div><strong>SHIKSHAK LIVE BOARD</strong><div id="wbRoomStatus" aria-live="polite" style="font-size:12px;color:#f1d8c2">Not connected to a classroom</div></div>
-      <div class="wb-room">
-        <button class="wb-action wb-btn-primary" id="wbCreate" type="button">Create room</button>
-        <input id="wbRoomCode" aria-label="Classroom room code" autocomplete="off" placeholder="Paste room code">
-        <button class="wb-action" id="wbJoin" type="button">Join</button>
-        <button class="wb-action" id="wbCopy" type="button" disabled>Copy code</button>
-      </div>
-    </div>
-    <div class="wb-toolbar" role="toolbar" aria-label="Whiteboard tools">
-      <button class="wb-tool" data-tool="pen" aria-pressed="true" type="button">Pen</button>
-      <button class="wb-tool" data-tool="highlighter" aria-pressed="false" type="button">Highlight</button>
-      <button class="wb-tool" data-tool="eraser" aria-pressed="false" type="button">Eraser</button>
-      <button class="wb-tool" data-tool="text" aria-pressed="false" type="button">Text</button>
-      <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700">Colour <input class="wb-color" id="wbColor" type="color" value="#252525" aria-label="Pen colour"></label>
-      <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700">Size <input class="wb-width" id="wbWidth" type="range" min="2" max="18" value="4" aria-label="Pen size"></label>
-      <button class="wb-tool" id="wbUndo" type="button" disabled>Undo</button>
-      <button class="wb-tool" id="wbRedo" type="button" disabled>Redo</button>
-      <button class="wb-tool" id="wbClear" type="button">Clear board</button>
-      <button class="wb-tool" id="wbSave" type="button">Download PNG</button>
-      <button class="wb-tool" id="wbLeave" type="button" disabled>Leave room</button>
-    </div>
-    <div class="wb-stage"><canvas id="sharedBoard" aria-label="Shared classroom whiteboard"></canvas></div>
-    <div class="wb-status" id="wbConnection" role="status" aria-live="polite">Create a room or enter a room code to connect. A live internet connection is required.</div>
+<section class="online-panel" id="live-classroom">
+<h2>Live Online Classroom</h2>
+<p>Video, audio, chat and screen sharing ke saath apni live class shuru karein. Teacher room create karega aur student same classroom code se join karega.</p>
+<div class="online-grid">
+  <div>
+    <label for="classPersonName">Your Name</label>
+    <input id="classPersonName" class="field" type="text" maxlength="50" autocomplete="name" placeholder="Enter your name">
   </div>
-  <p class="wb-help">Teacher: create a room and share its code privately. Student: enter that code and tap Join. The room code acts like an invitation—only share it with your class. The board syncs while at least one participant remains connected. Download a PNG before everyone leaves if you need a permanent copy.</p>
+  <div>
+    <label for="classRoomCode">Classroom Code</label>
+    <input id="classRoomCode" class="field" type="text" maxlength="100" placeholder="Enter code shared by teacher">
+  </div>
+</div>
+<button class="wb-action wb-btn-primary" id="createJitsiClass" type="button">Create New Class (Teacher)</button>
+<button class="wb-action" id="joinJitsiClass" type="button">Join Class (Student)</button>
+<div id="jitsiRoomDisplay" class="online-note" hidden>
+<strong>Your Classroom Code:</strong>
+<p id="jitsiGeneratedCode" style="overflow-wrap:anywhere"></p>
+<button class="wb-action" id="copyJitsiCode" type="button">Copy Room Code</button>
+<p>Share this code privately with your assigned student.</p>
+</div>
 </section>
-
-<section class="online-panel" id="join">
-<h2>Join Your Confirmed Google Meet Class</h2>
-<p>Use the private Google Meet link shared with you by SHIKSHAK CONSULTANCY after your class is scheduled. Do not post your meeting link publicly.</p>
-<form class="join-form" id="joinForm">
-<div><label for="meetLink">Google Meet link provided by your coordinator</label><input id="meetLink" type="url" required placeholder="https://meet.google.com/xxx-xxxx-xxx"></div>
-<button type="submit">Open My Class</button>
-</form>
-<p class="online-note">This page does not create Meet rooms or store meeting links. The teacher / coordinator creates or selects the Google Meet session and privately shares its link with the enrolled student.</p>
+<section class="online-panel" id="meeting-panel">
+<h2>Live Video Classroom</h2>
+<div id="jitsiMeeting" style="display:none;width:100%;height:min(70vh,650px);min-height:420px;background:#111;border-radius:12px;overflow:hidden"></div>
+<p id="jitsiMeetingHelp">Video classroom will appear here after you create or join a class.</p>
+<button class="wb-action wb-btn-primary" id="openExcalidraw" type="button" disabled>Open Live Whiteboard</button>
+<p class="online-note" style="margin-top:14px">Whiteboard ke liye Excalidraw open hoga. Wahan teacher Share / collaboration session start karke collaboration link student ko Jitsi Chat mein bhejega. Dono usi shared board par likh aur draw kar sakte hain.</p>
 </section>
-
 <section class="online-panel">
-<h2>How Online Admission Works</h2>
+<h2>How to Use the Whiteboard</h2>
 <ol>
-<li>Parent sends an online class request.</li>
-<li>Our team discusses the student's class, subjects, preferred timing and teacher availability.</li>
-<li>A free 45-minute demo is scheduled after mutual confirmation.</li>
-<li>The teacher / coordinator shares a private Google Meet link.</li>
-<li>After the demo, the parent may confirm admission and the agreed regular fee and timetable.</li>
+<li>Teacher video class create kare aur student classroom code se join kare.</li>
+<li>Teacher <strong>Open Live Whiteboard</strong> par click kare.</li>
+<li>Excalidraw mein Share / collaboration session start kare.</li>
+<li>Collaboration link copy karke Jitsi Chat mein student ko bheje.</li>
+<li>Student link open kare. Ab dono same board par live write aur draw kar sakte hain.</li>
 </ol>
-<p class="online-note">For student safety, a parent or guardian should remain aware of the online lesson schedule and supervise younger students.</p>
+<p class="online-note">Yeh wahi pehle wala Jitsi + Excalidraw workflow hai. Whiteboard alag browser tab mein khulta hai; video class website ke andar rehti hai.</p>
 </section>
 </main>
 
@@ -206,224 +193,62 @@ document.getElementById("joinForm").addEventListener("submit", function(event) {
 });
 </script>
 
-<script type="module">
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/+esm";
-
-const SUPABASE_URL = "https://irvxqlrbbshxmrjlaeby.supabase.co";
-const SUPABASE_KEY = "sb_publishable_IEbLdHuNXEvdBG7mLG01aA_faZcJajb";
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
-  realtime: { params: { eventsPerSecond: 20 } }
-});
-
-const canvas = document.getElementById("sharedBoard");
-const ctx = canvas.getContext("2d");
-const statusEl = document.getElementById("wbConnection");
-const roomStatus = document.getElementById("wbRoomStatus");
-const roomInput = document.getElementById("wbRoomCode");
-const createBtn = document.getElementById("wbCreate");
-const joinBtn = document.getElementById("wbJoin");
-const copyBtn = document.getElementById("wbCopy");
-const leaveBtn = document.getElementById("wbLeave");
-const undoBtn = document.getElementById("wbUndo");
-const redoBtn = document.getElementById("wbRedo");
-const colorInput = document.getElementById("wbColor");
-const widthInput = document.getElementById("wbWidth");
-let channel = null;
-let roomCode = "";
-let connected = false;
-let tool = "pen";
-let strokes = [];
-let redoStack = [];
-let activeStroke = null;
-let syncTimer = null;
-
-function setStatus(message) { statusEl.textContent = message; }
-function setButtons() {
-  copyBtn.disabled = !connected;
-  leaveBtn.disabled = !connected;
-  undoBtn.disabled = !strokes.length || !connected;
-  redoBtn.disabled = !redoStack.length || !connected;
-  createBtn.disabled = connected;
-  joinBtn.disabled = connected;
-  roomInput.disabled = connected;
-  roomStatus.textContent = connected ? "Connected · Room " + roomCode : "Not connected to a classroom";
+<script src="https://meet.jit.si/external_api.js"></script>
+<script>
+let shikshakJitsiApi = null;
+let shikshakRoomCode = "";
+function classNameValue() {
+  const name = document.getElementById("classPersonName").value.trim();
+  if (!name) { alert("Please enter your name."); return null; }
+  return name;
 }
-function resizeCanvas() {
-  const rect = canvas.getBoundingClientRect();
-  const dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2));
-  const oldW = canvas.width, oldH = canvas.height;
-  canvas.width = Math.round(rect.width * dpr);
-  canvas.height = Math.round(rect.height * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  drawBoard();
-}
-function drawBoard() {
-  const rect = canvas.getBoundingClientRect();
-  ctx.save();
-  ctx.setTransform(1,0,0,1,0,0);
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0,0,canvas.width,canvas.height);
-  ctx.restore();
-  ctx.save();
-  ctx.setTransform(canvas.width / Math.max(1, rect.width), 0, 0, canvas.height / Math.max(1, rect.height), 0, 0);
-  for (const item of strokes) drawItem(item);
-  ctx.restore();
-}
-function drawItem(item) {
-  const rect = canvas.getBoundingClientRect();
-  if (item.kind === "text") {
-    ctx.save(); ctx.globalCompositeOperation = "source-over";
-    ctx.fillStyle = item.color || "#252525";
-    ctx.font = "600 " + (item.size || 18) + "px system-ui, sans-serif";
-    ctx.fillText(item.text || "", item.x * rect.width, item.y * rect.height);
-    ctx.restore(); return;
+function startShikshakMeeting(name, room) {
+  if (typeof JitsiMeetExternalAPI === "undefined") {
+    alert("Video classroom could not load. Please check your internet connection and try again.");
+    return;
   }
-  if (!item.points || !item.points.length) return;
-  ctx.save();
-  ctx.lineCap = "round"; ctx.lineJoin = "round";
-  ctx.globalCompositeOperation = item.tool === "eraser" ? "destination-out" : "source-over";
-  ctx.strokeStyle = item.tool === "highlighter" ? hexToRgba(item.color, 0.25) : (item.color || "#252525");
-  ctx.lineWidth = item.tool === "eraser" ? (item.size || 16) * 3 : item.size || 4;
-  ctx.beginPath();
-  ctx.moveTo(item.points[0].x * rect.width, item.points[0].y * rect.height);
-  for (let i=1;i<item.points.length;i++) ctx.lineTo(item.points[i].x * rect.width, item.points[i].y * rect.height);
-  if (item.points.length === 1) ctx.lineTo(item.points[0].x * rect.width + .1, item.points[0].y * rect.height + .1);
-  ctx.stroke(); ctx.restore();
-}
-function hexToRgba(hex, alpha) {
-  const v = parseInt(hex.slice(1), 16);
-  return "rgba(" + ((v>>16)&255) + "," + ((v>>8)&255) + "," + (v&255) + "," + alpha + ")";
-}
-function pointFromEvent(e) {
-  const r = canvas.getBoundingClientRect();
-  return { x: Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)), y: Math.max(0,Math.min(1,(e.clientY-r.top)/r.height)) };
-}
-async function sendEvent(event, payload) {
-  if (!channel || !connected) return;
-  const result = await channel.send({ type:"broadcast", event, payload });
-  if (result !== "ok") setStatus("Connection issue while syncing. Please check your internet.");
-}
-function applyRemoteStroke(payload) {
-  if (!payload || !payload.id) return;
-  let item = strokes.find(s => s.id === payload.id);
-  if (payload.action === "start") {
-    if (!item) { item = { id:payload.id, tool:payload.tool, color:payload.color, size:payload.size, points:[] }; strokes.push(item); }
-  } else if (payload.action === "points") {
-    if (!item) { item = { id:payload.id, tool:payload.tool, color:payload.color, size:payload.size, points:[] }; strokes.push(item); }
-    item.points.push(...(payload.points || []));
-  } else if (payload.action === "text") {
-    if (!strokes.some(s => s.id === payload.id)) strokes.push(payload.item);
-  }
-  drawBoard(); setButtons();
-}
-function broadcastSnapshotRequest() { sendEvent("sync-request", { from: roomCode }); }
-function handleSnapshotRequest() {
-  sendEvent("sync-snapshot", { strokes: strokes.slice(-300) });
-}
-async function connectRoom(code) {
-  const clean = code.trim().toUpperCase();
-  if (!/^[A-Z0-9-]{16,48}$/.test(clean)) {
-    setStatus("Enter a valid classroom code, or create a new room."); return;
-  }
-  setStatus("Connecting to classroom…");
-  roomCode = clean;
-  channel = supabase.channel("class-board-" + roomCode, {
-    config: { broadcast: { self: false } }
+  if (shikshakJitsiApi) { shikshakJitsiApi.dispose(); shikshakJitsiApi = null; }
+  shikshakRoomCode = room;
+  const box = document.getElementById("jitsiMeeting");
+  box.style.display = "block";
+  document.getElementById("jitsiMeetingHelp").style.display = "none";
+  document.getElementById("openExcalidraw").disabled = false;
+  shikshakJitsiApi = new JitsiMeetExternalAPI("meet.jit.si", {
+    roomName: room, parentNode: box, width: "100%", height: "100%",
+    userInfo: { displayName: name },
+    configOverwrite: { prejoinPageEnabled: false, disableDeepLinking: true },
+    interfaceConfigOverwrite: { TOOLBAR_BUTTONS: ["microphone","camera","desktop","chat","raisehand","tileview","fullscreen","hangup"] }
   });
-  channel
-    .on("broadcast", { event:"stroke" }, ({payload}) => applyRemoteStroke(payload))
-    .on("broadcast", { event:"board-action" }, ({payload}) => {
-      if (!payload) return;
-      if (payload.action === "clear") { strokes = []; redoStack = []; }
-      if (payload.action === "history") { strokes = Array.isArray(payload.strokes) ? payload.strokes : []; redoStack = []; }
-      drawBoard(); setButtons();
-    })
-    .on("broadcast", { event:"sync-request" }, () => handleSnapshotRequest())
-    .on("broadcast", { event:"sync-snapshot" }, ({payload}) => {
-      if (payload && Array.isArray(payload.strokes) && strokes.length === 0) {
-        strokes = payload.strokes; drawBoard(); setButtons();
-      }
-    })
-    .subscribe(async state => {
-      if (state === "SUBSCRIBED") {
-        connected = true; setButtons(); roomInput.value = roomCode;
-        setStatus("Connected. Share the room code with your student; drawing is now live.");
-        broadcastSnapshotRequest();
-      } else if (state === "CHANNEL_ERROR" || state === "TIMED_OUT") {
-        connected = false; setButtons(); setStatus("Could not connect. Check your internet and try again.");
-      } else if (state === "CLOSED") {
-        connected = false; setButtons();
-      }
-    });
+  shikshakJitsiApi.addEventListener("readyToClose", function() {
+    box.style.display = "none";
+    document.getElementById("openExcalidraw").disabled = true;
+    document.getElementById("jitsiMeetingHelp").style.display = "block";
+    shikshakJitsiApi = null;
+  });
 }
-function makeRoomCode() {
-  const bytes = new Uint8Array(18);
-  crypto.getRandomValues(bytes);
-  return Array.from(bytes, b => b.toString(16).padStart(2,"0")).join("").toUpperCase();
-}
-createBtn.addEventListener("click", () => connectRoom(makeRoomCode()));
-joinBtn.addEventListener("click", () => connectRoom(roomInput.value));
-copyBtn.addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(roomCode); setStatus("Room code copied. Share it privately with your student."); }
-  catch (_) { roomInput.select(); setStatus("Select and copy the room code to share it with your student."); }
+document.getElementById("createJitsiClass").addEventListener("click", function() {
+  const name = classNameValue(); if (!name) return;
+  const bytes = new Uint8Array(12); crypto.getRandomValues(bytes);
+  const room = "shikshak-class-" + Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+  document.getElementById("classRoomCode").value = room;
+  document.getElementById("jitsiGeneratedCode").textContent = room;
+  document.getElementById("jitsiRoomDisplay").hidden = false;
+  startShikshakMeeting(name, room);
 });
-leaveBtn.addEventListener("click", async () => {
-  if (channel) await supabase.removeChannel(channel);
-  channel = null; connected = false; roomCode = ""; setButtons(); setStatus("You left the classroom. Create or join a room to continue.");
+document.getElementById("joinJitsiClass").addEventListener("click", function() {
+  const name = classNameValue(); if (!name) return;
+  const room = document.getElementById("classRoomCode").value.trim();
+  if (!room) { alert("Please enter the classroom code shared by your teacher."); return; }
+  startShikshakMeeting(name, room);
 });
-document.querySelectorAll("[data-tool]").forEach(btn => btn.addEventListener("click", () => {
-  tool = btn.dataset.tool;
-  document.querySelectorAll("[data-tool]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-}));
-canvas.addEventListener("pointerdown", async e => {
-  if (!connected) { setStatus("Create or join a classroom before drawing."); return; }
-  e.preventDefault(); canvas.setPointerCapture(e.pointerId);
-  const p = pointFromEvent(e);
-  if (tool === "text") {
-    const text = prompt("Enter text for the whiteboard:");
-    if (!text) return;
-    const item = { id:crypto.randomUUID(), kind:"text", text:text.slice(0,240), x:p.x, y:p.y, color:colorInput.value, size:Math.max(14,Number(widthInput.value)*4) };
-    strokes.push(item); redoStack = []; drawBoard(); setButtons();
-    await sendEvent("stroke", { id:item.id, action:"text", item }); return;
-  }
-  activeStroke = { id:crypto.randomUUID(), tool, color:colorInput.value, size:Number(widthInput.value), points:[p] };
-  strokes.push(activeStroke); redoStack = []; drawBoard(); setButtons();
-  await sendEvent("stroke", { id:activeStroke.id, action:"start", tool, color:activeStroke.color, size:activeStroke.size });
-  await sendEvent("stroke", { id:activeStroke.id, action:"points", points:[p], tool, color:activeStroke.color, size:activeStroke.size });
+document.getElementById("copyJitsiCode").addEventListener("click", async function() {
+  if (!shikshakRoomCode) return;
+  try { await navigator.clipboard.writeText(shikshakRoomCode); alert("Classroom code copied!"); }
+  catch (_) { alert("Please copy the code manually: " + shikshakRoomCode); }
 });
-canvas.addEventListener("pointermove", async e => {
-  if (!activeStroke || !connected || !(e.buttons & 1)) return;
-  const p = pointFromEvent(e); activeStroke.points.push(p); drawBoard();
-  await sendEvent("stroke", { id:activeStroke.id, action:"points", points:[p], tool:activeStroke.tool, color:activeStroke.color, size:activeStroke.size });
+document.getElementById("openExcalidraw").addEventListener("click", function() {
+  window.open("https://excalidraw.com/", "_blank", "noopener,noreferrer");
 });
-function endStroke() { activeStroke = null; }
-canvas.addEventListener("pointerup", endStroke);
-canvas.addEventListener("pointercancel", endStroke);
-undoBtn.addEventListener("click", async () => {
-  if (!connected || !strokes.length) return;
-  redoStack.push(strokes.pop()); drawBoard(); setButtons();
-  await sendEvent("board-action", { action:"history", strokes });
-});
-redoBtn.addEventListener("click", async () => {
-  if (!connected || !redoStack.length) return;
-  strokes.push(redoStack.pop()); drawBoard(); setButtons();
-  await sendEvent("board-action", { action:"history", strokes });
-});
-document.getElementById("wbClear").addEventListener("click", async () => {
-  if (!connected) { setStatus("Connect to a classroom before clearing the board."); return; }
-  if (!confirm("Clear the shared whiteboard for everyone in this room?")) return;
-  strokes = []; redoStack = []; drawBoard(); setButtons();
-  await sendEvent("board-action", { action:"clear" });
-});
-document.getElementById("wbSave").addEventListener("click", () => {
-  const link = document.createElement("a");
-  link.download = "shikshak-class-whiteboard.png";
-  link.href = canvas.toDataURL("image/png"); link.click();
-});
-window.addEventListener("resize", resizeCanvas);
-resizeCanvas(); setButtons();
 </script>
-
 </body>
 </html>
