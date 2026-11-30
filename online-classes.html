@@ -194,58 +194,84 @@ document.getElementById("onlineDemoForm").addEventListener("submit", function(ev
 
 </script>
 
-<script src="https://meet.jit.si/external_api.js"></script>
+<script src="https://unpkg.com/@daily-co/daily-js"></script>
 <script>
-let shikshakJitsiApi = null;
+let shikshakDailyFrame = null;
 let shikshakRoomCode = "";
+const CLASSROOM_FUNCTION_URL = "https://irvxqlrbbshxmrjlaeby.supabase.co/functions/v1/create-classroom";
+const CLASSROOM_PUBLIC_KEY = "sb_publishable_IEbLdHuNXEvdBG7mLG01aA_faZcJajb";
+
 function classNameValue() {
- const name = document.getElementById("classPersonName").value.trim();
- if (!name) { alert("Please enter your name."); return null; }
- return name;
+  const name = document.getElementById("classPersonName").value.trim();
+  if (!name) { alert("Please enter your name."); return null; }
+  return name;
 }
-function startShikshakMeeting(name, room) {
- if (typeof JitsiMeetExternalAPI === "undefined") { alert("Video classroom could not load. Check your internet and try again."); return; }
- if (shikshakJitsiApi) { shikshakJitsiApi.dispose(); shikshakJitsiApi = null; }
- if (window.shikshakDisconnectBoard) window.shikshakDisconnectBoard();
- shikshakRoomCode = room;
- const box = document.getElementById("jitsiMeeting");
- box.style.display = "block";
- document.getElementById("jitsiMeetingHelp").style.display = "none";
- shikshakJitsiApi = new JitsiMeetExternalAPI("meet.jit.si", {
-  roomName: room, parentNode: box, width: "100%", height: "100%",
-  userInfo: { displayName: name },
-  configOverwrite: { prejoinPageEnabled: false, disableDeepLinking: true },
-  interfaceConfigOverwrite: { TOOLBAR_BUTTONS: ["microphone","camera","desktop","chat","raisehand","tileview","fullscreen","hangup"] }
- });
- if (window.shikshakConnectBoard) window.shikshakConnectBoard(room);
- else document.getElementById("wbConnection").textContent = "Whiteboard is loading. Please wait.";
- shikshakJitsiApi.addEventListener("readyToClose", function() {
-  box.style.display = "none";
-  document.getElementById("jitsiMeetingHelp").style.display = "block";
-  if (window.shikshakDisconnectBoard) window.shikshakDisconnectBoard();
-  shikshakJitsiApi = null;
- });
+async function classroomRequest(action, roomCode) {
+  const response = await fetch(CLASSROOM_FUNCTION_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "apikey": CLASSROOM_PUBLIC_KEY },
+    body: JSON.stringify({ action, roomCode })
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "Could not connect to the classroom service.");
+  return data;
 }
-document.getElementById("createJitsiClass").addEventListener("click", function() {
- const name = classNameValue(); if (!name) return;
- const bytes = new Uint8Array(12); crypto.getRandomValues(bytes);
- const room = "shikshak-class-" + Array.from(bytes,b => b.toString(16).padStart(2,"0")).join("");
- document.getElementById("classRoomCode").value = room;
- document.getElementById("jitsiGeneratedCode").textContent = room;
- document.getElementById("jitsiRoomDisplay").hidden = false;
- document.getElementById("copyJitsiCode").disabled = false;
- startShikshakMeeting(name, room);
+async function openDailyClass(name, roomUrl, roomCode) {
+  if (!window.DailyIframe) throw new Error("Daily video classroom did not load. Refresh and try again.");
+  if (shikshakDailyFrame) {
+    try { await shikshakDailyFrame.leave(); shikshakDailyFrame.destroy(); } catch (_) {}
+    shikshakDailyFrame = null;
+  }
+  if (window.shikshakDisconnectBoard) await window.shikshakDisconnectBoard();
+  shikshakRoomCode = roomCode;
+  const box = document.getElementById("jitsiMeeting");
+  box.style.display = "block";
+  document.getElementById("jitsiMeetingHelp").style.display = "none";
+  shikshakDailyFrame = window.DailyIframe.createFrame(box, {
+    iframeStyle: { width: "100%", height: "100%", border: "0", borderRadius: "12px" },
+    showLeaveButton: true,
+    showFullscreenButton: true
+  });
+  shikshakDailyFrame.on("left-meeting", async function() {
+    box.style.display = "none";
+    document.getElementById("jitsiMeetingHelp").style.display = "block";
+    if (window.shikshakDisconnectBoard) await window.shikshakDisconnectBoard();
+    try { shikshakDailyFrame.destroy(); } catch (_) {}
+    shikshakDailyFrame = null;
+  });
+  await shikshakDailyFrame.join({ url: roomUrl, userName: name });
+  if (window.shikshakConnectBoard) await window.shikshakConnectBoard(roomCode);
+}
+document.getElementById("createJitsiClass").addEventListener("click", async function() {
+  const name = classNameValue(); if (!name) return;
+  const button = this; button.disabled = true; button.textContent = "Creating…";
+  try {
+    const result = await classroomRequest("create");
+    document.getElementById("classRoomCode").value = result.roomCode;
+    document.getElementById("jitsiGeneratedCode").textContent = result.roomCode;
+    document.getElementById("jitsiRoomDisplay").hidden = false;
+    document.getElementById("copyJitsiCode").disabled = false;
+    await openDailyClass(name, result.roomUrl, result.roomCode);
+  } catch (error) {
+    alert(error.message || "Could not create the class.");
+  } finally { button.disabled = false; button.textContent = "Create Class (Teacher)"; }
 });
-document.getElementById("joinJitsiClass").addEventListener("click", function() {
- const name = classNameValue(); if (!name) return;
- const room = document.getElementById("classRoomCode").value.trim();
- if (!room) { alert("Enter the classroom code shared by your teacher."); return; }
- startShikshakMeeting(name, room);
+document.getElementById("joinJitsiClass").addEventListener("click", async function() {
+  const name = classNameValue(); if (!name) return;
+  const roomCode = document.getElementById("classRoomCode").value.trim();
+  if (!roomCode) { alert("Enter the classroom code shared by your teacher."); return; }
+  const button = this; button.disabled = true; button.textContent = "Joining…";
+  try {
+    const result = await classroomRequest("join", roomCode);
+    await openDailyClass(name, result.roomUrl, result.roomCode);
+  } catch (error) {
+    alert(error.message || "Could not join the class.");
+  } finally { button.disabled = false; button.textContent = "Join Class (Student)"; }
 });
 document.getElementById("copyJitsiCode").addEventListener("click", async function() {
- if (!shikshakRoomCode) return;
- try { await navigator.clipboard.writeText(shikshakRoomCode); alert("Classroom code copied!"); }
- catch (_) { alert("Please copy the code manually: " + shikshakRoomCode); }
+  if (!shikshakRoomCode) return;
+  try { await navigator.clipboard.writeText(shikshakRoomCode); alert("Classroom code copied!"); }
+  catch (_) { alert("Please copy the code manually: " + shikshakRoomCode); }
 });
 </script>
 <script type="module">
