@@ -1,378 +1,158 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Live Online Classes | SHIKSHAK CONSULTANCY</title>
-  <link rel="stylesheet" href="style.css">
-
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f6f8;
-      color: #202938;
-    }
-
-    .class-header {
-      background: #172334;
-      color: white;
-      padding: 20px 16px;
-      text-align: center;
-    }
-
-    .class-header h1 {
-      margin: 0 0 7px;
-      color: #f5a623;
-      font-size: 25px;
-    }
-
-    .class-header p {
-      margin: 0;
-      font-size: 13px;
-    }
-
-    .class-nav {
-      background: #24364c;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .class-nav a {
-      color: white;
-      text-decoration: none;
-      margin: 0 9px;
-      font-size: 14px;
-    }
-
-    .container {
-      max-width: 950px;
-      margin: 25px auto;
-      padding: 15px;
-    }
-
-    .intro, .panel, .meeting-panel {
-      background: white;
-      padding: 22px;
-      border-radius: 12px;
-      margin-bottom: 20px;
-      box-shadow: 0 3px 14px rgba(0,0,0,.06);
-    }
-
-    h2 { color: #172334; }
-
-    .field {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #ccd2da;
-      border-radius: 7px;
-      margin: 8px 0 15px;
-      font-size: 16px;
-    }
-
-    .btn {
-      display: inline-block;
-      border: none;
-      border-radius: 7px;
-      padding: 13px 18px;
-      margin: 5px 5px 5px 0;
-      background: #f5a623;
-      color: #172334;
-      font-weight: bold;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      background: #172334;
-      color: white;
-    }
-
-    .btn:disabled {
-      opacity: .5;
-      cursor: not-allowed;
-    }
-
-    .notice {
-      background: #fff5df;
-      border-left: 4px solid #f5a623;
-      padding: 12px;
-      border-radius: 5px;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    #roomDisplay {
-      display: none;
-      background: #eef3f9;
-      padding: 13px;
-      border-radius: 7px;
-      margin: 15px 0;
-      overflow-wrap: anywhere;
-    }
-
-    #meeting {
-      display: none;
-      width: 100%;
-      height: 650px;
-      background: #111;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .class-footer {
-      background: #172334;
-      color: white;
-      text-align: center;
-      padding: 22px 12px;
-      font-size: 13px;
-      margin-top: 35px;
-    }
-
-    @media(max-width:600px) {
-      .class-nav a {
-        display: inline-block;
-        margin: 6px;
-      }
-
-      #meeting { height: 570px; }
-
-      .intro, .panel, .meeting-panel {
-        padding: 16px;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Book personalised one-to-one online tuition for Classes 1 to 12 with SHIKSHAK CONSULTANCY. Free 45-minute demo on Google Meet.">
+<meta name="theme-color" content="#252525">
+<title>One-to-One Online Classes | SHIKSHAK CONSULTANCY</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.online-hero{background:linear-gradient(125deg,#252525,#49311f);color:#fff;text-align:center;padding:58px 20px}
+.online-hero h1{font-size:clamp(32px,5vw,48px);line-height:1.15;margin:8px auto;max-width:800px}
+.online-hero p{max-width:680px;margin:12px auto;color:#eee4db}
+.online-hero .eyebrow{color:#ffb477}
+.online-wrap{max-width:1050px;margin:auto;padding:36px 20px 60px}
+.online-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:22px 0 34px}
+.online-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 20px rgba(37,37,37,.04)}
+.online-card h3{margin:0 0 8px;color:var(--charcoal)}
+.online-card p{margin:0;color:var(--muted)}
+.online-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,32px);margin:22px 0;box-shadow:var(--shadow)}
+.online-form label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
+.online-form input,.online-form select,.online-form textarea{width:100%;padding:13px;border:1px solid #ded6cf;border-radius:10px;font:inherit}
+.online-form button,.join-form button{width:100%;border:0;border-radius:999px;padding:14px 18px;background:var(--orange);color:white;font-weight:800;font-size:15px;margin-top:16px;cursor:pointer}
+.online-note{background:var(--paper);border-left:4px solid var(--orange);padding:13px 16px;border-radius:8px;color:#5e5147;font-size:14px}
+.join-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.join-form label{font-size:14px;font-weight:700;display:block;margin-bottom:6px}
+.join-form input{width:100%;padding:13px;border:1px solid #ded6cf;border-radius:10px;font:inherit}
+.join-form button{margin:0}
+@media(max-width:620px){.join-form{grid-template-columns:1fr}.online-hero{padding:44px 18px}}
+</style>
 </head>
-
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-
-<header class="class-header">
-  <h1>SHIKSHAK CONSULTANCY</h1>
-  <p>Live Online Classroom | Classes 1–12</p>
-  <p>A Product of Mishra Industries</p>
+<header>
+<a class="brand" href="index.html">SHIKSHAK <span>CONSULTANCY</span><small>A Product of Mishra Industries</small></a>
+<nav aria-label="Main navigation">
+<a href="index.html">Home</a><a href="parents.html">Home Tutors</a><a href="#demo">Book Free Demo</a><a href="contact.html">Contact</a>
+</nav>
 </header>
 
-<nav class="class-nav">
-  <a href="index.html">Home</a>
-  <a href="parents.html">For Parents</a>
-  <a href="index.html#contact">Contact</a>
-</nav>
+<section class="online-hero">
+<p class="eyebrow">PERSONALISED ONLINE LEARNING</p>
+<h1>One-to-One Online Classes for Classes 1–12</h1>
+<p>Learn live with a dedicated teacher, subject-wise support and individual attention from the comfort of home.</p>
+<a class="btn" href="#demo">Book a FREE 45-Minute Demo</a>
+</section>
 
-<main class="container" id="main-content">
+<main class="online-wrap" id="main-content">
+<h2 style="text-align:center">Choose Your Learning Level</h2>
+<div class="online-grid">
+<article class="online-card"><h3>Primary · Classes 1–5</h3><p>Build strong foundations in English, Maths, EVS, Hindi and other school subjects.</p></article>
+<article class="online-card"><h3>Middle · Classes 6–8</h3><p>Concept clarity and regular practice in Maths, Science, English, Social Science and languages.</p></article>
+<article class="online-card"><h3>Secondary · Classes 9–12</h3><p>Subject-focused support for school studies, revision, problem-solving and exam preparation.</p></article>
+</div>
 
-  <section class="intro">
-    <h2>Live Online Classes</h2>
-    <p>
-      Learn from experienced tutors through live interactive online classes.
-      Connect with your teacher through video, audio, chat and screen sharing.
-    </p>
+<div class="online-grid">
+<article class="online-card"><h3>One-to-One Teaching</h3><p>Individual classes only; no group batches.</p></article>
+<article class="online-card"><h3>Google Meet</h3><p>Live online sessions using a private Google Meet invitation shared after confirmation.</p></article>
+<article class="online-card"><h3>Flexible Fees</h3><p>Regular fees depend on class, subject, teacher and weekly schedule. Confirm the fee before admission.</p></article>
+</div>
 
-    <div class="notice">
-      <strong>Important:</strong> This is a free pilot classroom using
-      the public Jitsi Meet service. It is suitable for initial testing,
-      not a secure production classroom.
-    </div>
-  </section>
+<section class="online-panel" id="demo">
+<h2>Request Your FREE 45-Minute Demo</h2>
+<p>Fill in the details below. WhatsApp will open with your request addressed to our parent support team. The demo is confirmed only after teacher availability and timing are agreed.</p>
+<form class="online-form" id="onlineDemoForm">
+<label for="parentName">Parent / Guardian Name *</label>
+<input id="parentName" name="parentName" required maxlength="80" autocomplete="name">
+<label for="parentPhone">Parent WhatsApp Number *</label>
+<input id="parentPhone" name="parentPhone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
+<label for="studentName">Student Name *</label>
+<input id="studentName" name="studentName" required maxlength="80">
+<label for="classGroup">Class *</label>
+<select id="classGroup" name="classGroup" required>
+<option value="">Select class</option>
+<option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option>
+</select>
+<label for="board">Board</label>
+<select id="board" name="board"><option value="">Select board</option><option>CBSE</option><option>ICSE</option><option>State Board</option><option>Other</option></select>
+<label for="subjects">Subjects Required *</label>
+<input id="subjects" name="subjects" required placeholder="e.g. Maths and Science">
+<label for="language">Preferred Teaching Language</label>
+<select id="language" name="language"><option>Hindi</option><option>English</option><option>Hindi and English</option></select>
+<label for="availability">Preferred Days and Demo Time *</label>
+<input id="availability" name="availability" required placeholder="e.g. Mon–Fri, after 5 PM">
+<label for="notes">Learning Goal / Notes (optional)</label>
+<textarea id="notes" name="notes" rows="3" maxlength="500" placeholder="What should the teacher focus on?"></textarea>
+<button type="submit">Request Free Demo on WhatsApp</button>
+</form>
+<p class="online-note">No fee is charged for the 45-minute introductory demo. Regular class fees are discussed separately and vary by teacher, class and subject. Sending this request does not guarantee a confirmed slot.</p>
+</section>
 
-  <section class="panel">
-    <h2>Join Your Classroom</h2>
+<section class="online-panel" id="join">
+<h2>Join Your Confirmed Google Meet Class</h2>
+<p>Use the private Google Meet link shared with you by SHIKSHAK CONSULTANCY after your class is scheduled. Do not post your meeting link publicly.</p>
+<form class="join-form" id="joinForm">
+<div><label for="meetLink">Google Meet link provided by your coordinator</label><input id="meetLink" type="url" required placeholder="https://meet.google.com/xxx-xxxx-xxx"></div>
+<button type="submit">Open My Class</button>
+</form>
+<p class="online-note">This page does not create Meet rooms or store meeting links. The teacher / coordinator creates or selects the Google Meet session and privately shares its link with the enrolled student.</p>
+</section>
 
-    <label for="personName"><strong>Your Name</strong></label>
-    <input
-      id="personName"
-      class="field"
-      type="text"
-      placeholder="Enter your name"
-      maxlength="50"
-      autocomplete="name"
-    >
-
-    <label for="roomCode"><strong>Class Room Code</strong></label>
-    <input
-      id="roomCode"
-      class="field"
-      type="text"
-      placeholder="Enter the code shared by your teacher"
-      maxlength="100"
-    >
-
-    <button class="btn" onclick="createClass()">
-      Create New Class (Teacher)
-    </button>
-
-    <button class="btn btn-secondary" onclick="joinClass()">
-      Join Class (Student)
-    </button>
-
-    <div id="roomDisplay">
-      <strong>Your Class Room Code:</strong>
-      <p id="generatedCode"></p>
-      <button class="btn btn-secondary" onclick="copyRoomCode()">
-        Copy Room Code
-      </button>
-      <p>Share this code privately with your assigned student.</p>
-    </div>
-  </section>
-
-  <section class="meeting-panel">
-    <h2>Live Classroom</h2>
-    <div id="meeting"></div>
-
-    <button
-      id="whiteboardButton"
-      class="btn"
-      style="display:none"
-      onclick="openWhiteboard()"
-    >
-      Open Live Whiteboard
-    </button>
-
-    <p id="meetingHelp">
-      Your video classroom will appear here after you create or join a class.
-    </p>
-  </section>
-
-  <section class="panel">
-    <h2>How to Use the Whiteboard</h2>
-    <ol>
-      <li>Start or join your video class.</li>
-      <li>Click the Open Live Whiteboard button.</li>
-      <li>In Excalidraw, choose Share and start a collaboration session.</li>
-      <li>Copy the collaboration link.</li>
-      <li>Send that link to your student through Jitsi chat.</li>
-      <li>Both teacher and student can draw and write together.</li>
-    </ol>
-    <p class="notice">
-      The whiteboard opens in a separate browser tab. It is not embedded
-      inside the video classroom.
-    </p>
-  </section>
-
+<section class="online-panel">
+<h2>How Online Admission Works</h2>
+<ol>
+<li>Parent sends an online class request.</li>
+<li>Our team discusses the student's class, subjects, preferred timing and teacher availability.</li>
+<li>A free 45-minute demo is scheduled after mutual confirmation.</li>
+<li>The teacher / coordinator shares a private Google Meet link.</li>
+<li>After the demo, the parent may confirm admission and the agreed regular fee and timetable.</li>
+</ol>
+<p class="online-note">For student safety, a parent or guardian should remain aware of the online lesson schedule and supervise younger students.</p>
+</section>
 </main>
 
-<footer class="class-footer">
-  <strong>SHIKSHAK CONSULTANCY</strong><br>
-  A Product of Mishra Industries<br>
-  Parent & Student Enquiries: 7348732205
+<footer>
+<strong>SHIKSHAK CONSULTANCY</strong><p>A Product of Mishra Industries</p>
+<p>Parent & Student Enquiries: <a href="https://wa.me/917348732205">7348732205</a></p>
+<p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="index.html">Home</a></p>
 </footer>
-
-<script src="https://meet.jit.si/external_api.js"></script>
-
 <script>
-  let jitsiApi = null;
-  let currentRoomCode = "";
-
-  function getName() {
-    const name = document.getElementById("personName").value.trim();
-
-    if (!name) {
-      alert("Please enter your name.");
-      return null;
-    }
-
-    return name;
+document.getElementById("onlineDemoForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+  const phone = document.getElementById("parentPhone").value.trim();
+  if (!/^[0-9]{10}$/.test(phone)) {
+    alert("Please enter a valid 10-digit WhatsApp number.");
+    return;
   }
+  const fields = [
+    ["Parent / Guardian", "parentName"], ["Parent WhatsApp", "parentPhone"],
+    ["Student", "studentName"], ["Class", "classGroup"], ["Board", "board"],
+    ["Subjects", "subjects"], ["Language", "language"],
+    ["Preferred Days / Demo Time", "availability"], ["Learning Goal", "notes"]
+  ];
+  const lines = ["*ONLINE CLASS – FREE DEMO REQUEST*", "", "*SHIKSHAK CONSULTANCY*"];
+  fields.forEach(([label, id]) => {
+    const value = document.getElementById(id).value.trim();
+    if (value) lines.push(label + ": " + value);
+  });
+  lines.push("", "Requesting a FREE 45-minute one-to-one online demo on Google Meet. Please confirm teacher availability and demo timing.");
+  window.location.href = "https://wa.me/917348732205?text=" + encodeURIComponent(lines.join("\n"));
+});
 
-  function createClass() {
-    const name = getName();
-    if (!name) return;
-
-    const randomPart = Math.random().toString(36).substring(2, 10);
-    const room = "shikshak-class-" + randomPart;
-
-    document.getElementById("roomCode").value = room;
-    document.getElementById("generatedCode").textContent = room;
-    document.getElementById("roomDisplay").style.display = "block";
-
-    startMeeting(name, room);
+document.getElementById("joinForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  const raw = document.getElementById("meetLink").value.trim();
+  let url;
+  try { url = new URL(raw); } catch (_) { alert("Please enter the Google Meet link shared by your coordinator."); return; }
+  if (url.protocol !== "https:" || !/(^|\.)meet\.google\.com$/i.test(url.hostname)) {
+    alert("For safety, enter a valid https://meet.google.com/ link.");
+    return;
   }
-
-  function joinClass() {
-    const name = getName();
-    if (!name) return;
-
-    const room = document.getElementById("roomCode").value.trim();
-
-    if (!room) {
-      alert("Please enter your classroom code.");
-      return;
-    }
-
-    startMeeting(name, room);
-  }
-
-  function startMeeting(name, room) {
-    if (typeof JitsiMeetExternalAPI === "undefined") {
-      alert("Video classroom could not load. Please check your internet connection and try again.");
-      return;
-    }
-
-    if (jitsiApi) {
-      jitsiApi.dispose();
-      jitsiApi = null;
-    }
-
-    currentRoomCode = room;
-
-    const meetingBox = document.getElementById("meeting");
-    meetingBox.style.display = "block";
-    document.getElementById("meetingHelp").style.display = "none";
-    document.getElementById("whiteboardButton").style.display = "inline-block";
-
-    jitsiApi = new JitsiMeetExternalAPI("meet.jit.si", {
-      roomName: room,
-      parentNode: meetingBox,
-      width: "100%",
-      height: "100%",
-      userInfo: {
-        displayName: name
-      },
-      configOverwrite: {
-        prejoinPageEnabled: false,
-        disableDeepLinking: true
-      },
-      interfaceConfigOverwrite: {
-        TOOLBAR_BUTTONS: [
-          "microphone",
-          "camera",
-          "desktop",
-          "chat",
-          "raisehand",
-          "tileview",
-          "fullscreen",
-          "hangup"
-        ]
-      }
-    });
-
-    jitsiApi.addEventListener("readyToClose", function() {
-      meetingBox.style.display = "none";
-      document.getElementById("whiteboardButton").style.display = "none";
-      document.getElementById("meetingHelp").style.display = "block";
-      jitsiApi = null;
-    });
-  }
-
-  function copyRoomCode() {
-    if (!currentRoomCode) return;
-
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(currentRoomCode)
-        .then(() => alert("Class room code copied!"))
-        .catch(() => alert("Please copy the code manually: " + currentRoomCode));
-    } else {
-      alert("Please copy the code manually: " + currentRoomCode);
-    }
-  }
-
-  function openWhiteboard() {
-    window.open("https://excalidraw.com/", "_blank", "noopener,noreferrer");
-  }
+  window.open(url.href, "_blank", "noopener,noreferrer");
+});
 </script>
-
 </body>
 </html>
