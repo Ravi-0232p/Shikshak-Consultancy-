@@ -266,7 +266,7 @@ function drawBoard() {
   ctx.fillRect(0,0,canvas.width,canvas.height);
   ctx.restore();
   ctx.save();
-  ctx.scale(canvas.width / Math.max(1, rect.width), canvas.height / Math.max(1, rect.height));
+  ctx.setTransform(canvas.width / Math.max(1, rect.width), 0, 0, canvas.height / Math.max(1, rect.height), 0, 0);
   for (const item of strokes) drawItem(item);
   ctx.restore();
 }
