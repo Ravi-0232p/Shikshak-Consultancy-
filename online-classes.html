@@ -164,7 +164,7 @@
 <footer>
 <strong>SHIKSHAK CONSULTANCY</strong><p>A Product of Mishra Industries</p>
 <p>Parent & Student Enquiries: <a href="https://wa.me/917348732205">7348732205</a></p>
-<p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="index.html">Home</a></p>
+<p><a href="legal.html">Policies & Legal</a> · <a href="privacy-policy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="grievance.html">Grievance Officer</a> · <a href="index.html">Home</a></p>
 </footer>
 <script>
 document.getElementById("onlineDemoForm").addEventListener("submit", function(event) {
@@ -187,7 +187,7 @@ document.getElementById("onlineDemoForm").addEventListener("submit", function(ev
     const value = document.getElementById(id).value.trim();
     if (value) lines.push(label + ": " + value);
   });
-  lines.push("", "Requesting a FREE 45-minute one-to-one online demo on Google Meet. Please confirm teacher availability and demo timing.");
+  lines.push("Enquiry consent: " + (form.querySelector("[name=privacyConsent]")?.checked ? "Yes" : "No"));\n  lines.push("Optional updates: " + (form.querySelector("[name=marketingConsent]")?.checked ? "Yes" : "No"));\n  lines.push("", "Requesting a FREE 45-minute one-to-one online demo on Google Meet. Please confirm teacher availability and demo timing.");
   window.location.href = "https://wa.me/917348732205?text=" + encodeURIComponent(lines.join("\n"));
 });
 
@@ -443,5 +443,5 @@ document.getElementById("wbSave").addEventListener("click", () => {
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas(); setButtons();
 </script>
-</body>
+<script src="compliance.js"></script>\n</body>
 </html>
