@@ -98,6 +98,21 @@ function showLeads(data) {
     phone.inputMode = "tel";
     phone.autocomplete = "tel";
 
+    const consentLabel = document.createElement("label");
+    consentLabel.style.display = "block";
+    consentLabel.style.margin = "12px 0";
+    const consent = document.createElement("input");
+    consent.type = "checkbox";
+    consent.required = true;
+    consent.style.width = "auto";
+    consentLabel.append(consent, document.createTextNode(" I agree that SHIKSHAK CONSULTANCY may use my details to respond to this tutor enquiry. "));
+    const policyLink = document.createElement("a");
+    policyLink.href = "privacy-policy.html";
+    policyLink.target = "_blank";
+    policyLink.rel = "noopener";
+    policyLink.textContent = "Privacy Policy";
+    consentLabel.appendChild(policyLink);
+
     const button = document.createElement("button");
     button.className = "btn";
     button.textContent = "Send Enquiry";
@@ -120,6 +135,8 @@ function showLeads(data) {
         return;
       }
 
+      if (!consent.checked) { alert("Please accept the privacy notice before sending your enquiry."); return; }
+
       button.disabled = true;
       button.textContent = "Sending...";
 
@@ -127,7 +144,9 @@ function showLeads(data) {
         action: "teacherEnquiry",
         leadId: String(lead.leadId),
         teacherName: teacherName,
-        teacherWhatsApp: teacherPhone
+        teacherWhatsApp: teacherPhone,
+        privacyConsent: true,
+        consentPolicyVersion: "2026-12-02"
       };
 
       const whatsappMessage =
@@ -135,6 +154,7 @@ function showLeads(data) {
         "Lead ID: " + lead.leadId + "\n" +
         "Teacher Name: " + teacherName + "\n" +
         "Teacher WhatsApp: " + teacherPhone + "\n" +
+        "Privacy consent: Yes (2026-12-02)\n" +
         "I am interested in this teaching requirement.";
 
       const whatsappURL =
@@ -176,7 +196,7 @@ function showLeads(data) {
       });
     };
 
-    card.append(nameLabel, name, phoneLabel, phone, button, messageStatus);
+    card.append(nameLabel, name, phoneLabel, phone, consentLabel, button, messageStatus);
     list.appendChild(card);
   });
 }
@@ -192,5 +212,6 @@ script.onerror = function () {
 document.body.appendChild(script);
 </script>
 
+<script src="compliance.js"></script>
 </body>
 </html>
