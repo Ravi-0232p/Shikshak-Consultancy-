@@ -203,7 +203,8 @@ document.getElementById("onlineDemoForm").addEventListener("submit", function(ev
     if (value) lines.push(label + ": " + value);
   });
   lines.push("Enquiry consent: " + (form.querySelector("[name=privacyConsent]")?.checked ? "Yes" : "No"));
-  lines.push("Optional updates: " + (form.querySelector("[name=marketingConsent]")?.checked ? "Yes" : "No"));\n  lines.push("", "Requesting a FREE 45-minute one-to-one online demo. Please confirm teacher availability and demo timing.");
+  lines.push("Optional updates: " + (form.querySelector("[name=marketingConsent]")?.checked ? "Yes" : "No"));
+  lines.push("", "Requesting a FREE 45-minute one-to-one online demo. Please confirm teacher availability and demo timing.");
   window.location.href = "https://wa.me/917348732205?text=" + encodeURIComponent(lines.join("\n"));
 });
 
