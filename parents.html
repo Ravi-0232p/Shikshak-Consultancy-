@@ -77,6 +77,7 @@
 <footer>
   <b>SHIKSHAK CONSULTANCY</b>
   <p>A Product of Mishra Industries</p>
+  <p><a href="legal.html">Policies & Legal</a> · <a href="privacy-policy.html">Privacy</a> · <a href="grievance.html">Grievance Officer</a></p>
   <p>Parent Support:
     <a href="https://wa.me/917348732205">7348732205</a>
   </p>
@@ -117,7 +118,9 @@ form.addEventListener("submit", function(event) {
     days: String(data.get("days") || ""),
     timing: String(data.get("timing") || ""),
     duration: String(data.get("duration") || ""),
-    budget: String(data.get("budget") || "")
+    budget: String(data.get("budget") || ""),
+    privacyConsent: data.get("privacyConsent") === "yes",
+    marketingConsent: data.get("marketingConsent") === "yes"
   };
 
   const message = [
@@ -132,7 +135,9 @@ form.addEventListener("submit", function(event) {
     "Days: " + payload.days,
     "Timing: " + payload.timing,
     "Duration: " + payload.duration,
-    "Budget: " + payload.budget
+    "Budget: " + payload.budget,
+    "Enquiry consent: " + (payload.privacyConsent ? "Yes" : "No"),
+    "Optional updates: " + (payload.marketingConsent ? "Yes" : "No")
   ].join("\n");
 
   const whatsappURL =
@@ -180,5 +185,6 @@ form.addEventListener("submit", function(event) {
 });
 </script>
 
+<script src="compliance.js"></script>
 </body>
 </html>
