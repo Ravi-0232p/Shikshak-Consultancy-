@@ -325,8 +325,7 @@
     <a href="https://wa.me/917393811693">7393811693</a>
   </p>
 
-  <a href="privacy.html">Privacy</a> ·
-  <a href="terms.html">Terms</a>
+  <a href="legal.html">Policies & Legal</a> · <a href="privacy-policy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="grievance.html">Grievance Officer</a>
 </footer>
 
 <script>
@@ -362,6 +361,8 @@ Subjects: ${subjects}
 Teaching Language: ${language}
 Preferred Demo Timing: ${timing}
 Learning Needs: ${goal || "Not specified"}
+Enquiry consent: ${document.querySelector("[name=privacyConsent]")?.checked ? "Yes" : "No"}
+Optional updates: ${document.querySelector("[name=marketingConsent]")?.checked ? "Yes" : "No"}
 
 Interested in a FREE 45-minute one-to-one online demo on Google Meet.
 
@@ -375,6 +376,7 @@ Please contact me to confirm teacher availability and demo timing.`;
 </script>
 
 <script src="main.js"></script>
+<script src="compliance.js"></script>
 
 </body>
 </html>
