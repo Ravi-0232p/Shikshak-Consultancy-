@@ -45,7 +45,7 @@
 .wb-btn-primary{background:var(--orange);color:#fff;border-color:var(--orange)}
 @media(max-width:600px){.wb-stage,#sharedBoard{min-height:420px;height:55vh}.wb-toolbar{gap:5px}.wb-tool,.wb-action{padding:9px;font-size:12px}}
 
-.classroom-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.daily-video-wrap{position:relative;min-height:420px;background:#171717;border-radius:12px;overflow:hidden}.daily-video-wrap iframe{display:none;width:100%;height:520px;border:0;background:#171717}.daily-video-wrap .online-note{margin:0;min-height:100px;display:grid;place-items:center;text-align:center}@media(max-width:600px){.daily-video-wrap{min-height:380px}.daily-video-wrap iframe{height:480px}}\n.classroom-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
 .classroom-card{background:#fbfaf8;border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
 .classroom-card h3{margin:0 0 12px;color:var(--charcoal)}
 @media(max-width:820px){.classroom-layout{grid-template-columns:1fr}}
@@ -78,7 +78,7 @@
 
 <div class="online-grid">
 <article class="online-card"><h3>One-to-One Teaching</h3><p>Individual classes only; no group batches.</p></article>
-<article class="online-card"><h3>Google Meet</h3><p>Live online sessions using a private Google Meet invitation shared after confirmation.</p></article>
+<article class="online-card"><h3>Live Video Classroom</h3><p>Private in-page video, audio and screen sharing for up to three participants.</p></article>
 <article class="online-card"><h3>Flexible Fees</h3><p>Regular fees depend on class, subject, teacher and weekly schedule. Confirm the fee before admission.</p></article>
 </div>
 
@@ -115,22 +115,22 @@
 
 <section class="online-panel" id="live-classroom">
 <h2>Live Interactive Classroom</h2>
-<p>Google Meet par live video/audio aur website par shared whiteboard. Meet alag tab mein khulega; board isi page par rahega.</p>
+<p>Website ke andar live video/audio, screen sharing aur shared whiteboard. Maximum 3 participants; each class automatically ends after 50 minutes.</p>
 <div class="online-grid">
 <div><label for="classPersonName">Your Name</label><input id="classPersonName" class="field" type="text" maxlength="50" autocomplete="name" placeholder="Enter your name"></div>
 <div><label for="classRoomCode">Classroom Code</label><input id="classRoomCode" class="field" type="text" maxlength="100" placeholder="Student: enter board code"></div>
 </div>
 <div class="wb-room" style="margin:12px 0">
-<button class="wb-action wb-btn-primary" id="createMeetClass" type="button">Create Meet Class (Teacher)</button>
-<button class="wb-action" id="joinMeetClass" type="button">Join Meet Class (Student)</button>
+<button class="wb-action wb-btn-primary" id="createMeetClass" type="button">Create Live Class (Teacher)</button>
+<button class="wb-action" id="joinMeetClass" type="button">Join Live Class (Student)</button>
 <button class="wb-action" id="copyBoardCode" type="button" disabled>Copy Board Code</button>
 </div>
 <div id="meetRoomDisplay" class="online-note" hidden><strong>Share this one classroom code privately:</strong><p id="meetGeneratedCode" style="overflow-wrap:anywhere"></p></div>
 <div class="classroom-layout">
 <section class="classroom-card">
 <h3>Live Video, Audio & Screen Share</h3>
-<a id="openMeetLink" class="btn" href="https://meet.google.com/new" target="_blank" rel="noopener">Open Google Meet</a><label for="studentMeetLink">Google Meet Link (Student)</label><input id="studentMeetLink" type="url" placeholder="Paste teacher Meet link">
-<p id="meetHelp" class="online-note">Google Meet alag tab mein khulega. Teacher Meet ka link copy karke student ko bheje; board code bhi share kare.</p>
+<div class="daily-video-wrap"><iframe id="dailyVideoFrame" title="SHIKSHAK live video classroom" allow="camera; microphone; fullscreen; display-capture; autoplay" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div id="dailyVideoPlaceholder" class="online-note">Create or join a class to start live video, audio and screen sharing here.</div></div>
+<p id="meetHelp" class="online-note">Teacher classroom code share karega. Student wahi code enter karke video aur shared whiteboard dono join karega.</p>
 </section>
 <section class="classroom-card" style="margin-top:14px">
 <h3>Shared Whiteboard</h3>
@@ -157,7 +157,7 @@
 <p class="wb-help">Teacher aur student isi board par likhenge. Alag whiteboard link ya second room code ki zaroorat nahi.</p>
 </section>
 </div>
-<p class="online-note" style="margin-top:14px">Teacher: Google Meet invitation link copy karke student ko board code ke saath bhejein. Student: Meet link open karein aur board code website par enter karein. Screen sharing Google Meet ke Share screen option se hogi.</p>
+<p class="online-note" style="margin-top:14px">Teacher: share the classroom code privately. Student: enter the same code to join. Use the in-page screen-share control during class.</p>
 </section>
 
 <section class="online-panel" id="3d-learning-lab">
@@ -201,7 +201,7 @@ document.getElementById("onlineDemoForm").addEventListener("submit", function(ev
     const value = document.getElementById(id).value.trim();
     if (value) lines.push(label + ": " + value);
   });
-  lines.push("Enquiry consent: " + (form.querySelector("[name=privacyConsent]")?.checked ? "Yes" : "No"));\n  lines.push("Optional updates: " + (form.querySelector("[name=marketingConsent]")?.checked ? "Yes" : "No"));\n  lines.push("", "Requesting a FREE 45-minute one-to-one online demo on Google Meet. Please confirm teacher availability and demo timing.");
+  lines.push("Enquiry consent: " + (form.querySelector("[name=privacyConsent]")?.checked ? "Yes" : "No"));\n  lines.push("Optional updates: " + (form.querySelector("[name=marketingConsent]")?.checked ? "Yes" : "No"));\n  lines.push("", "Requesting a FREE 45-minute one-to-one online demo. Please confirm teacher availability and demo timing.");
   window.location.href = "https://wa.me/917348732205?text=" + encodeURIComponent(lines.join("\n"));
 });
 
@@ -210,13 +210,77 @@ document.getElementById("onlineDemoForm").addEventListener("submit", function(ev
 
 
 <script>
-let shikshakRoomCode = '';
-function makeClassBoardCode(){const b=new Uint8Array(18);crypto.getRandomValues(b);return Array.from(b,x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();}
-function classNameValue(){const n=document.getElementById('classPersonName').value.trim();if(!n){alert('Please enter your name.');return null;}return n;}
-function showMeetRoom(c){shikshakRoomCode=c;document.getElementById('classRoomCode').value=c;document.getElementById('meetGeneratedCode').textContent=c;document.getElementById('meetRoomDisplay').hidden=false;document.getElementById('copyBoardCode').disabled=false;}
-document.getElementById('createMeetClass').addEventListener('click',async function(){if(!classNameValue())return;const b=this;b.disabled=true;b.textContent='Preparing…';try{const c=makeClassBoardCode();showMeetRoom(c);const meetTab=window.open('https://meet.google.com/new','_blank');if(window.shikshakConnectBoard)await window.shikshakConnectBoard(c);document.getElementById('meetHelp').textContent='Board connected. Meet opened in a new tab. Copy the Meet invitation link and send it with the board code to your student.';}catch(e){alert(e.message||'Could not prepare class.');}finally{b.disabled=false;b.textContent='Create Meet Class (Teacher)';}});
-document.getElementById('joinMeetClass').addEventListener('click',async function(){if(!classNameValue())return;const c=document.getElementById('classRoomCode').value.trim().toUpperCase();const u=document.getElementById('studentMeetLink').value.trim();if(!/^[A-F0-9]{36}$/.test(c)){alert('Enter the 36-character board code shared by your teacher.');return;}if(!/^https:\/\/meet\.google\.com\/[a-z-]+/.test(u)){alert('Paste a valid Google Meet link.');return;}const b=this;b.disabled=true;b.textContent='Joining…';try{showMeetRoom(c);const meetTab=window.open(u,'_blank');if(window.shikshakConnectBoard)await window.shikshakConnectBoard(c);document.getElementById('meetHelp').textContent='Shared whiteboard connected. Google Meet opened in a new tab.';}catch(e){alert(e.message||'Could not join class.');}finally{b.disabled=false;b.textContent='Join Meet Class (Student)';}});
-document.getElementById('copyBoardCode').addEventListener('click',async function(){if(!shikshakRoomCode)return;try{await navigator.clipboard.writeText(shikshakRoomCode);alert('Board code copied. Share it with your Google Meet link.');}catch(e){alert('Copy this board code manually: '+shikshakRoomCode);}});
+let shikshakRoomCode = "";
+const CLASSROOM_FUNCTION_URL = "https://irvxqlrbbshxmrjlaeby.supabase.co/functions/v1/create-classroom";
+const CLASSROOM_PUBLIC_KEY = "sb_publishable_IEbLdHuNXEvdBG7mLG01aA_faZcJajb";
+function classNameValue() {
+  const n = document.getElementById("classPersonName").value.trim();
+  if (!n) { alert("Please enter your name."); return null; }
+  return n.slice(0,60);
+}
+function showClassRoom(code) {
+  shikshakRoomCode = code;
+  document.getElementById("classRoomCode").value = code;
+  document.getElementById("meetGeneratedCode").textContent = code;
+  document.getElementById("meetRoomDisplay").hidden = false;
+  document.getElementById("copyBoardCode").disabled = false;
+}
+async function classroomRequest(payload) {
+  const response = await fetch(CLASSROOM_FUNCTION_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "apikey": CLASSROOM_PUBLIC_KEY },
+    body: JSON.stringify(payload)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "Could not connect to the video classroom service.");
+  return data;
+}
+function openDailyRoom(data) {
+  const frame = document.getElementById("dailyVideoFrame");
+  const placeholder = document.getElementById("dailyVideoPlaceholder");
+  frame.src = data.roomUrl + "?t=" + encodeURIComponent(data.meetingToken);
+  frame.style.display = "block";
+  placeholder.hidden = true;
+}
+document.getElementById("createMeetClass").addEventListener("click", async function() {
+  const name = classNameValue(); if (!name) return;
+  const button = this; button.disabled = true; button.textContent = "Creating secure class…";
+  try {
+    const data = await classroomRequest({ action: "create", userName: name });
+    showClassRoom(data.roomCode);
+    openDailyRoom(data);
+    if (window.shikshakConnectBoard) await window.shikshakConnectBoard(data.roomCode);
+    document.getElementById("meetHelp").textContent = "Your live classroom is ready. Share the classroom code privately with your student. Video, audio and whiteboard are connected.";
+  } catch (error) {
+    alert(error.message || "Could not create the classroom.");
+  } finally {
+    button.disabled = false; button.textContent = "Create Live Class (Teacher)";
+  }
+});
+document.getElementById("joinMeetClass").addEventListener("click", async function() {
+  const name = classNameValue(); if (!name) return;
+  const code = document.getElementById("classRoomCode").value.trim().toUpperCase();
+  if (!/^SHIKSHAK-CLASS-[A-F0-9]{32}$/.test(code)) {
+    alert("Enter the complete classroom code shared by your teacher."); return;
+  }
+  const button = this; button.disabled = true; button.textContent = "Joining class…";
+  try {
+    const data = await classroomRequest({ action: "join", roomCode: code, userName: name });
+    showClassRoom(data.roomCode);
+    openDailyRoom(data);
+    if (window.shikshakConnectBoard) await window.shikshakConnectBoard(data.roomCode);
+    document.getElementById("meetHelp").textContent = "You joined the live video classroom. Shared whiteboard is connected.";
+  } catch (error) {
+    alert(error.message || "Could not join the classroom.");
+  } finally {
+    button.disabled = false; button.textContent = "Join Live Class (Student)";
+  }
+});
+document.getElementById("copyBoardCode").addEventListener("click", async function() {
+  if (!shikshakRoomCode) return;
+  try { await navigator.clipboard.writeText(shikshakRoomCode); alert("Classroom code copied. Share it privately with your student."); }
+  catch (_) { alert("Copy this classroom code manually: " + shikshakRoomCode); }
+});
 </script>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/+esm";
