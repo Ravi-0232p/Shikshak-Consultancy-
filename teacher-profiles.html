@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore tutor profiles at SHIKSHAK CONSULTANCY. Find teaching support by class, subject and location.">
+<title>Teacher Profiles | SHIKSHAK CONSULTANCY</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--profile-green:#087c68;--profile-green-dark:#075c50;--profile-mint:#e8f8f3}
+.profile-hero{padding:54px 20px 44px;text-align:center;background:linear-gradient(135deg,#073f39,#087c68);color:#fff}
+.profile-hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:8px 0}
+.profile-hero p{max-width:700px;margin:12px auto;color:#e3f5ef}
+.profile-wrap{max-width:1120px;margin:0 auto;padding:34px 18px 65px}
+.profile-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;padding:18px;background:#f3fbf8;border:1px solid #d9eee7;border-radius:16px;margin-bottom:24px}
+.profile-tools label{font-size:12px;font-weight:750;color:#315c53}
+.profile-tools input,.profile-tools select{margin:5px 0 0;background:#fff}
+.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:20px}
+.tutor-card{border:2px solid #b8e5d7;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 8px 26px rgba(7,92,80,.08)}
+.tutor-ribbon{background:linear-gradient(90deg,#075c50,#0c9a78);color:#fff;text-align:center;padding:9px 12px;font-weight:850;letter-spacing:.08em;font-size:12px}
+.tutor-body{padding:18px}
+.tutor-top{display:flex;align-items:center;gap:14px}
+.tutor-avatar{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:var(--profile-mint);color:var(--profile-green);font-size:28px;font-weight:850;border:3px solid #8dd8c1}
+.tutor-name{font-size:21px;font-weight:850;color:#202c2a;line-height:1.2}
+.tutor-meta{font-size:13px;color:#536761;margin-top:5px}
+.tutor-location{color:var(--profile-green);font-weight:750;margin-top:6px;font-size:14px}
+.tutor-facts{margin:18px 0 0;border-top:1px solid #e3ece9}
+.tutor-fact{padding:11px 0;border-bottom:1px solid #e3ece9;color:#34433f;font-size:14px}
+.tutor-fee{text-align:center;padding:17px 8px 8px;color:#536761}
+.tutor-fee strong{font-size:22px;color:var(--profile-green-dark)}
+.tutor-actions{display:flex;gap:10px;margin-top:15px}
+.tutor-actions a{flex:1;text-align:center;padding:11px 9px;border-radius:11px;text-decoration:none;font-weight:800;font-size:13px}
+.tutor-actions .view{border:1px solid #a9cfc3;color:#075c50;background:#fff}
+.tutor-actions .book{background:linear-gradient(90deg,#075c50,#0c9a78);color:#fff}
+.empty-state{padding:38px 22px;text-align:center;border:1px dashed #9bcdbd;border-radius:18px;background:#f6fcf9}
+.empty-state .empty-icon{font-size:38px}
+.empty-state h2{color:#174f44;margin:8px 0}
+.empty-state p{max-width:590px;margin:8px auto 18px;color:#62736d}
+.profile-note{font-size:12px;color:#71817b;text-align:center;margin-top:20px}
+@media(max-width:480px){.profile-tools{grid-template-columns:1fr}.tutor-actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header>
+<a class="brand" href="index.html">SHIKSHAK <span>CONSULTANCY</span><small>A Product of Mishra Industries</small></a>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="services.html">Services</a>
+<a href="parents.html">For Parents</a>
+<a href="teacher-profiles.html" aria-current="page">Teacher Profiles</a>
+<a href="online-classes.html">Online Classes</a>
+<a href="teachers.html">For Teachers</a>
+<a href="leads.html">Available Leads</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+<section class="profile-hero">
+<p class="eyebrow">MEET OUR EDUCATORS</p>
+<h1>Find the Right <span style="color:#a9f0d8">Teacher</span> for Your Child</h1>
+<p>Explore tutor profiles by qualification, experience, subjects and teaching location. Request a free demo through SHIKSHAK CONSULTANCY.</p>
+</section>
+<main class="profile-wrap" id="main-content">
+<div class="profile-tools" aria-label="Tutor profile filters">
+<div><label for="searchTutor">Search tutor / locality</label><input id="searchTutor" type="search" placeholder="Name, area or qualification"></div>
+<div><label for="filterClass">Class</label><select id="filterClass"><option value="">All Classes</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></div>
+<div><label for="filterSubject">Subject</label><select id="filterSubject"><option value="">All Subjects</option><option>All Subjects</option><option>Mathematics</option><option>Science</option><option>English</option><option>Social Science</option><option>Computer</option></select></div>
+<div><label for="filterMode">Teaching mode</label><select id="filterMode"><option value="">All Modes</option><option>Home Tuition</option><option>Online</option><option>Both</option></select></div>
+</div>
+<div id="profileCount" style="font-weight:750;color:#536761;margin:0 0 14px">Tutor directory</div>
+<div class="profile-grid" id="profileGrid"></div>
+<div class="empty-state" id="emptyState">
+<div class="empty-icon">📚</div>
+<h2>Teacher Profiles Are Being Updated</h2>
+<p>Our team is preparing verified tutor profiles for this directory. Contact us with your child's class, subject and locality; we will help you find a suitable teacher.</p>
+<a class="btn" href="https://wa.me/917348732205?text=Hello%20SHIKSHAK%20CONSULTANCY%2C%20I%20am%20looking%20for%20a%20home%20or%20online%20tutor.%20Please%20help%20me%20with%20teacher%20matching." target="_blank" rel="noopener">Request a Tutor</a>
+</div>
+<p class="profile-note">Tutor information is displayed only after it has been reviewed and approved for public sharing. Fees and demo availability are subject to confirmation.</p>
+</main>
+<footer>
+<p><strong>SHIKSHAK CONSULTANCY</strong></p>
+<p>A Product of Mishra Industries</p>
+<p>Parents: <a href="https://wa.me/917348732205">7348732205</a> · Teachers: <a href="https://wa.me/917393811693">7393811693</a></p>
+<a href="legal.html">Policies & Legal</a> · <a href="privacy-policy.html">Privacy</a> · <a href="grievance.html">Grievance Officer</a>
+</footer>
+<script>
+// Add only tutor profiles that have permission for public display.
+// Keep phone numbers, email addresses and home addresses out of this public directory.
+const tutors = [];
+const grid = document.getElementById('profileGrid');
+const empty = document.getElementById('emptyState');
+const count = document.getElementById('profileCount');
+function renderProfiles(){
+ const q=document.getElementById('searchTutor').value.trim().toLowerCase();
+ const cls=document.getElementById('filterClass').value;
+ const subject=document.getElementById('filterSubject').value;
+ const mode=document.getElementById('filterMode').value;
+ const filtered=tutors.filter(t=>{
+  const hay=[t.name,t.qualification,t.location,t.subjects,t.classes].join(' ').toLowerCase();
+  return (!q||hay.includes(q))&&(!cls||(t.classes||'').includes(cls))&&(!subject||(t.subjects||'').toLowerCase().includes(subject.toLowerCase()))&&(!mode||(t.mode||'').includes(mode)||t.mode==='Both');
+ });
+ grid.innerHTML=filtered.map((t,i)=>`
+ <article class="tutor-card">
+  <div class="tutor-ribbon">✓ VERIFIED TUTOR · PROFILE ${t.id||''}</div>
+  <div class="tutor-body">
+   <div class="tutor-top"><div class="tutor-avatar">${(t.name||'T').trim().charAt(0).toUpperCase()}</div><div><div class="tutor-name">${t.name}</div><div class="tutor-meta">${t.qualification||'Qualification shared on request'} · ${t.experience||'Experience not listed'}</div><div class="tutor-location">⌖ ${t.location||'Location to be confirmed'}</div></div></div>
+   <div class="tutor-facts">
+    <div class="tutor-fact">▣ Classes: ${t.classes||'To be confirmed'}</div>
+    <div class="tutor-fact">▤ Subjects: ${t.subjects||'To be confirmed'}</div>
+    <div class="tutor-fact">✦ Boards: ${t.boards||'To be confirmed'}</div>
+    <div class="tutor-fact">◉ Mode: ${t.mode||'To be confirmed'}</div>
+   </div>
+   <div class="tutor-fee">STARTING FEES <strong>${t.fees||'Contact for details'}</strong><br><small>${t.schedule||'Schedule subject to confirmation'}</small></div>
+   <div class="tutor-actions"><a class="view" href="https://wa.me/917348732205?text=${encodeURIComponent('Hello, please share more details about tutor '+t.name+' (Profile '+(t.id||'')+').')}">View Profile</a><a class="book" href="https://wa.me/917348732205?text=${encodeURIComponent('Hello, I would like to request a free demo with '+t.name+' (Profile '+(t.id||'')+').')}">Book FREE Demo</a></div>
+  </div>
+ </article>`).join('');
+ count.textContent=filtered.length+' tutor profile(s)';
+ empty.hidden=filtered.length>0;
+ grid.hidden=filtered.length===0;
+}
+['searchTutor','filterClass','filterSubject','filterMode'].forEach(id=>document.getElementById(id).addEventListener('input',renderProfiles));
+renderProfiles();
+</script>
+<script src="main.js"></script>
+<script src="compliance.js"></script>
+</body>
+</html>
