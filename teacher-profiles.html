@@ -21,6 +21,7 @@
 .tutor-body{padding:18px}
 .tutor-top{display:flex;align-items:center;gap:14px}
 .tutor-avatar{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:var(--profile-mint);color:var(--profile-green);font-size:28px;font-weight:850;border:3px solid #8dd8c1}
+.tutor-avatar img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
 .tutor-name{font-size:21px;font-weight:850;color:#202c2a;line-height:1.2}
 .tutor-meta{font-size:13px;color:#536761;margin-top:5px}
 .tutor-location{color:var(--profile-green);font-weight:750;margin-top:6px;font-size:14px}
@@ -90,6 +91,7 @@
 const tutors = [
   {
     "name": "Roshni",
+    "id": "T001",
     "location": "Patel Nagar",
     "subjects": "Social Science, Mathematics & Hindi",
     "classes": "To be confirmed",
@@ -97,6 +99,7 @@ const tutors = [
   },
   {
     "name": "Vansh Shivhare",
+    "id": "T002",
     "location": "Mukherjee Nagar",
     "subjects": "Hindi, English, Social Science & Science",
     "classes": "To be confirmed",
@@ -104,6 +107,7 @@ const tutors = [
   },
   {
     "name": "Uday Rajput",
+    "id": "T003",
     "location": "Mukherjee Nagar",
     "subjects": "Mathematics & Chemistry",
     "classes": "To be confirmed",
@@ -111,6 +115,7 @@ const tutors = [
   },
   {
     "name": "Ankita Singh",
+    "id": "T004",
     "location": "Nand Nagri",
     "subjects": "Academic tutoring; subjects to be confirmed",
     "classes": "To be confirmed",
@@ -118,6 +123,7 @@ const tutors = [
   },
   {
     "name": "Anshika",
+    "id": "T005",
     "location": "South Extension",
     "subjects": "Social Science, History, Political Science & Sociology",
     "classes": "Class 9 (details to be confirmed)",
@@ -125,6 +131,7 @@ const tutors = [
   },
   {
     "name": "Yasashree Behera",
+    "id": "T006",
     "location": "Moti Bagh",
     "subjects": "Social Science & Science",
     "classes": "To be confirmed",
@@ -132,6 +139,7 @@ const tutors = [
   },
   {
     "name": "Yashika Agarwal",
+    "id": "T007",
     "location": "Ashok Vihar",
     "subjects": "English, Mathematics, Economics & Business Studies",
     "classes": "To be confirmed",
@@ -139,6 +147,7 @@ const tutors = [
   },
   {
     "name": "Kamiya",
+    "id": "T008",
     "location": "Badarpur Metro Station",
     "subjects": "English",
     "classes": "To be confirmed",
@@ -146,6 +155,7 @@ const tutors = [
   },
   {
     "name": "Sumit Yadav",
+    "id": "T009",
     "location": "Ghaziabad",
     "subjects": "Computer & English",
     "classes": "To be confirmed",
@@ -153,6 +163,7 @@ const tutors = [
   },
   {
     "name": "Vaishnavi",
+    "id": "T010",
     "location": "Nangloi",
     "subjects": "Hindi, English & Mathematics",
     "classes": "To be confirmed",
@@ -160,6 +171,7 @@ const tutors = [
   },
   {
     "name": "Sanya Gupta",
+    "id": "T011",
     "location": "Paharganj",
     "subjects": "Science",
     "classes": "To be confirmed",
@@ -167,6 +179,7 @@ const tutors = [
   },
   {
     "name": "Rachna Gupta",
+    "id": "T012",
     "location": "Delhi NCR (specific locality to be confirmed)",
     "qualification": "Pursuing M.Sc. in Instrumentation (1st Year)",
     "subjects": "Mathematics, Physics & Chemistry",
@@ -175,6 +188,7 @@ const tutors = [
   },
   {
     "name": "Mayank",
+    "id": "T013",
     "location": "Kalkaji",
     "subjects": "Mathematics, English, Science & Social Studies",
     "classes": "To be confirmed",
@@ -182,6 +196,7 @@ const tutors = [
   },
   {
     "name": "Soni Kumari",
+    "id": "T014",
     "location": "Mukherjee Nagar, New Delhi",
     "subjects": "All subjects (Classes 1–8); Social Studies (Classes 9–12)",
     "classes": "Classes 1–12 (subject-specific)",
@@ -189,6 +204,7 @@ const tutors = [
   },
   {
     "name": "Nidhi Kumari",
+    "id": "T015",
     "location": "Shahpur Jat, New Delhi",
     "subjects": "Hindi, Mathematics, English & Social Science",
     "classes": "To be confirmed",
@@ -196,6 +212,7 @@ const tutors = [
   },
   {
     "name": "Sneha",
+    "id": "T016",
     "location": "Vivek Vihar",
     "subjects": "Science, English & Mathematics",
     "classes": "To be confirmed",
@@ -203,6 +220,7 @@ const tutors = [
   },
   {
     "name": "Upasna Malhotra",
+    "id": "T017",
     "location": "Vikaspuri",
     "subjects": "Computer Science & Artificial Intelligence",
     "classes": "To be confirmed",
@@ -210,6 +228,7 @@ const tutors = [
   },
   {
     "name": "Mercy Adeshina Imoleay",
+    "id": "T018",
     "location": "Nigeria",
     "subjects": "Mathematics & English",
     "classes": "To be confirmed",
@@ -217,6 +236,7 @@ const tutors = [
   },
   {
     "name": "Harsha",
+    "id": "T019",
     "location": "Uttam Nagar",
     "subjects": "Hindi & English",
     "classes": "To be confirmed",
@@ -224,6 +244,7 @@ const tutors = [
   },
   {
     "name": "Puneeta Gupta",
+    "id": "T020",
     "location": "Dilshad Colony, North-East Delhi",
     "subjects": "All subjects",
     "classes": "Classes 1–5",
@@ -231,6 +252,7 @@ const tutors = [
   },
   {
     "name": "Diksha",
+    "id": "T021",
     "location": "Shalimar Garden, Ghaziabad",
     "qualification": "D.El.Ed.",
     "subjects": "All subjects",
@@ -239,6 +261,7 @@ const tutors = [
   },
   {
     "name": "Prashant",
+    "id": "T022",
     "location": "Burari",
     "qualification": "Hindi Honours",
     "subjects": "Hindi",
@@ -247,6 +270,7 @@ const tutors = [
   },
   {
     "name": "Ravi",
+    "id": "T023",
     "location": "Burari",
     "qualification": "Hindi",
     "subjects": "All subjects",
@@ -255,6 +279,7 @@ const tutors = [
   },
   {
     "name": "Aamir Hamid",
+    "id": "T024",
     "location": "Zakir Nagar",
     "qualification": "B.Tech",
     "subjects": "Mathematics",
@@ -263,6 +288,7 @@ const tutors = [
   },
   {
     "name": "Sarthak Gupta",
+    "id": "T025",
     "location": "Delhi / Ghaziabad",
     "qualification": "MBA",
     "subjects": "All subjects",
@@ -271,6 +297,7 @@ const tutors = [
   },
   {
     "name": "Indah Permata Sari",
+    "id": "T026",
     "location": "Shabad Dhaulatpur",
     "qualification": "Undergraduate",
     "subjects": "Mathematics & English",
@@ -279,6 +306,7 @@ const tutors = [
   },
   {
     "name": "Karishma",
+    "id": "T027",
     "location": "J.J. Colony, Khanpur, New Delhi",
     "qualification": "Class 12 completed; pursuing B.Com (Hons.)",
     "subjects": "All subjects",
@@ -287,6 +315,7 @@ const tutors = [
   },
   {
     "name": "Mansi Dhasmana",
+    "id": "T028",
     "location": "Burari",
     "qualification": "Pursuing college studies",
     "subjects": "All subjects",
@@ -295,6 +324,7 @@ const tutors = [
   },
   {
     "name": "Bhawna",
+    "id": "T029",
     "location": "Uttam Nagar",
     "qualification": "Pursuing B.Sc.",
     "subjects": "All subjects",
@@ -303,6 +333,7 @@ const tutors = [
   },
   {
     "name": "Nitin Jatwal",
+    "id": "T030",
     "location": "Sultanpuri, New Delhi",
     "qualification": "B.Com",
     "subjects": "Mathematics & Science",
@@ -311,6 +342,7 @@ const tutors = [
   },
   {
     "name": "Sofiya Chaudhary",
+    "id": "T031",
     "location": "Inderlok",
     "qualification": "Pursuing CA",
     "subjects": "All subjects",
@@ -319,6 +351,7 @@ const tutors = [
   },
   {
     "name": "Sushil Kumar",
+    "id": "T032",
     "location": "Chattarpur",
     "qualification": "B.Tech",
     "subjects": "All subjects",
@@ -327,6 +360,7 @@ const tutors = [
   },
   {
     "name": "Meenakshi G. Sharma",
+    "id": "T033",
     "location": "Gurgaon, Sector 57",
     "qualification": "MA–MTA",
     "subjects": "All subjects (as per expertise)",
@@ -335,6 +369,7 @@ const tutors = [
   },
   {
     "name": "Vanshika Swaroop",
+    "id": "T034",
     "location": "Sector 5, Wave City",
     "qualification": "Class 12 (CBSE); pursuing B.Com (Hons.) at CCS University",
     "subjects": "Early-years and primary teaching",
@@ -343,6 +378,7 @@ const tutors = [
   },
   {
     "name": "Asha Aggarwal",
+    "id": "T035",
     "qualification": "B.Sc., M.A. Political Science, B.Ed. (Delhi CIE)",
     "location": "Saraswati Vihar, Delhi",
     "subjects": "Science, Mathematics, Sanskrit, Hindi, Political Science & Social Science",
@@ -366,7 +402,7 @@ function renderProfiles(){
  <article class="tutor-card">
   <div class="tutor-ribbon">TUTOR NETWORK PROFILE · ${t.id||''}</div>
   <div class="tutor-body">
-   <div class="tutor-top"><div class="tutor-avatar">${(t.name||'T').trim().charAt(0).toUpperCase()}</div><div><div class="tutor-name">${t.name}</div><div class="tutor-meta">${t.qualification||'Qualification shared on request'} · ${t.experience||'Experience not listed'}</div><div class="tutor-location">⌖ ${t.location||'Location to be confirmed'}</div></div></div>
+   <div class="tutor-top"><div class="tutor-avatar">${t.photo_url ? '<img src="'+t.photo_url+'" alt="Photo of '+t.name+'" loading="lazy">' : (t.name||'T').trim().charAt(0).toUpperCase()}</div><div><div class="tutor-name">${t.name}</div><div class="tutor-meta">${t.qualification||'Qualification shared on request'} · ${t.experience||'Experience not listed'}</div><div class="tutor-location">⌖ ${t.location||'Location to be confirmed'}</div></div></div>
    <div class="tutor-facts">
     <div class="tutor-fact">▣ Classes: ${t.classes||'To be confirmed'}</div>
     <div class="tutor-fact">▤ Subjects: ${t.subjects||'To be confirmed'}</div>
