@@ -87,7 +87,268 @@
 <script>
 // Add only tutor profiles that have permission for public display.
 // Keep phone numbers, email addresses and home addresses out of this public directory.
-const tutors = [];
+const tutors = [
+  {
+    "name": "Shikha Arora",
+    "location": "Noida",
+    "subjects": "Academic support; tutoring subjects to be confirmed",
+    "classes": "To be confirmed",
+    "experience": "Not specified"
+  },
+  {
+    "name": "Roshni",
+    "location": "Patel Nagar",
+    "subjects": "Social Science, Mathematics & Hindi",
+    "classes": "To be confirmed",
+    "experience": "Not specified"
+  },
+  {
+    "name": "Vansh Shivhare",
+    "location": "Mukherjee Nagar",
+    "subjects": "Hindi, English, Social Science & Science",
+    "classes": "To be confirmed",
+    "experience": "Not specified"
+  },
+  {
+    "name": "Uday Rajput",
+    "location": "Mukherjee Nagar",
+    "subjects": "Mathematics & Chemistry",
+    "classes": "To be confirmed",
+    "experience": "Not specified"
+  },
+  {
+    "name": "Ankita Singh",
+    "location": "Nand Nagri",
+    "subjects": "Academic tutoring; subjects to be confirmed",
+    "classes": "To be confirmed",
+    "experience": "Not specified"
+  },
+  {
+    "name": "Anshika",
+    "location": "South Extension",
+    "subjects": "Social Science, History, Political Science & Sociology",
+    "classes": "Class 9 (details to be confirmed)",
+    "experience": "Not specified"
+  },
+  {
+    "name": "Yasashree Behera",
+    "location": "Moti Bagh",
+    "subjects": "Social Science & Science",
+    "classes": "To be confirmed",
+    "experience": "Not specified"
+  },
+  {
+    "name": "Yashika Agarwal",
+    "location": "Ashok Vihar",
+    "subjects": "English, Mathematics, Economics & Business Studies",
+    "classes": "To be confirmed",
+    "experience": "Not specified"
+  },
+  {
+    "name": "Kamiya",
+    "location": "Badarpur Metro Station",
+    "subjects": "English",
+    "classes": "To be confirmed",
+    "experience": "Not specified"
+  },
+  {
+    "name": "Sumit Yadav",
+    "location": "Ghaziabad",
+    "subjects": "Computer & English",
+    "classes": "To be confirmed",
+    "experience": "Not specified"
+  },
+  {
+    "name": "Vaishnavi",
+    "location": "Nangloi",
+    "subjects": "Hindi, English & Mathematics",
+    "classes": "To be confirmed",
+    "experience": "Not specified"
+  },
+  {
+    "name": "Sanya Gupta",
+    "location": "Paharganj",
+    "subjects": "Science",
+    "classes": "To be confirmed",
+    "experience": "Not specified"
+  },
+  {
+    "name": "Rachna Gupta",
+    "location": "Delhi NCR (specific locality to be confirmed)",
+    "qualification": "Pursuing M.Sc. in Instrumentation (1st Year)",
+    "subjects": "Mathematics, Physics & Chemistry",
+    "classes": "Classes 9–12",
+    "experience": "6 years"
+  },
+  {
+    "name": "Mayank",
+    "location": "Kalkaji",
+    "subjects": "Mathematics, English, Science & Social Studies",
+    "classes": "To be confirmed",
+    "experience": "Not specified"
+  },
+  {
+    "name": "Soni Kumari",
+    "location": "Mukherjee Nagar, New Delhi",
+    "subjects": "All subjects (Classes 1–8); Social Studies (Classes 9–12)",
+    "classes": "Classes 1–12 (subject-specific)",
+    "experience": "Not specified"
+  },
+  {
+    "name": "Nidhi Kumari",
+    "location": "Shahpur Jat, New Delhi",
+    "subjects": "Hindi, Mathematics, English & Social Science",
+    "classes": "To be confirmed",
+    "experience": "Not specified"
+  },
+  {
+    "name": "Sneha",
+    "location": "Vivek Vihar",
+    "subjects": "Science, English & Mathematics",
+    "classes": "To be confirmed",
+    "experience": "Not specified"
+  },
+  {
+    "name": "Upasna Malhotra",
+    "location": "Vikaspuri",
+    "subjects": "Computer Science & Artificial Intelligence",
+    "classes": "To be confirmed",
+    "experience": "Not specified"
+  },
+  {
+    "name": "Mercy Adeshina Imoleay",
+    "location": "Nigeria",
+    "subjects": "Mathematics & English",
+    "classes": "To be confirmed",
+    "experience": "Not specified"
+  },
+  {
+    "name": "Harsha",
+    "location": "Uttam Nagar",
+    "subjects": "Hindi & English",
+    "classes": "To be confirmed",
+    "experience": "Not specified"
+  },
+  {
+    "name": "Puneeta Gupta",
+    "location": "Dilshad Colony, North-East Delhi",
+    "subjects": "All subjects",
+    "classes": "Classes 1–5",
+    "experience": "Not specified"
+  },
+  {
+    "name": "Diksha",
+    "location": "Shalimar Garden, Ghaziabad",
+    "qualification": "D.El.Ed.",
+    "subjects": "All subjects",
+    "classes": "Classes 1–4",
+    "experience": "5 years"
+  },
+  {
+    "name": "Prashant",
+    "location": "Burari",
+    "qualification": "Hindi Honours",
+    "subjects": "Hindi",
+    "classes": "To be confirmed",
+    "experience": "3 years"
+  },
+  {
+    "name": "Ravi",
+    "location": "Burari",
+    "qualification": "Hindi",
+    "subjects": "All subjects",
+    "classes": "To be confirmed",
+    "experience": "6 years"
+  },
+  {
+    "name": "Aamir Hamid",
+    "location": "Zakir Nagar",
+    "qualification": "B.Tech",
+    "subjects": "Mathematics",
+    "classes": "Class 8 (as provided)",
+    "experience": "7 years"
+  },
+  {
+    "name": "Sarthak Gupta",
+    "location": "Delhi / Ghaziabad",
+    "qualification": "MBA",
+    "subjects": "All subjects",
+    "classes": "Up to Class 10",
+    "experience": "10 years"
+  },
+  {
+    "name": "Indah Permata Sari",
+    "location": "Shabad Dhaulatpur",
+    "qualification": "Undergraduate",
+    "subjects": "Mathematics & English",
+    "classes": "Classes 1–4",
+    "experience": "1 year"
+  },
+  {
+    "name": "Karishma",
+    "location": "J.J. Colony, Khanpur, New Delhi",
+    "qualification": "Class 12 completed; pursuing B.Com (Hons.)",
+    "subjects": "All subjects",
+    "classes": "Classes 1–6",
+    "experience": "2 years"
+  },
+  {
+    "name": "Mansi Dhasmana",
+    "location": "Burari",
+    "qualification": "Pursuing college studies",
+    "subjects": "All subjects",
+    "classes": "Up to Class 5",
+    "experience": "2 years"
+  },
+  {
+    "name": "Bhawna",
+    "location": "Uttam Nagar",
+    "qualification": "Pursuing B.Sc.",
+    "subjects": "All subjects",
+    "classes": "Up to Class 8",
+    "experience": "2 years"
+  },
+  {
+    "name": "Nitin Jatwal",
+    "location": "Sultanpuri, New Delhi",
+    "qualification": "B.Com",
+    "subjects": "Mathematics & Science",
+    "classes": "To be confirmed",
+    "experience": "3 years"
+  },
+  {
+    "name": "Sofiya Chaudhary",
+    "location": "Inderlok",
+    "qualification": "Pursuing CA",
+    "subjects": "All subjects",
+    "classes": "Classes 1–10",
+    "experience": "4 years"
+  },
+  {
+    "name": "Sushil Kumar",
+    "location": "Chattarpur",
+    "qualification": "B.Tech",
+    "subjects": "All subjects",
+    "classes": "To be confirmed",
+    "experience": "12 years"
+  },
+  {
+    "name": "Meenakshi G. Sharma",
+    "location": "Gurgaon, Sector 57",
+    "qualification": "MA–MTA",
+    "subjects": "All subjects (as per expertise)",
+    "classes": "Up to Class 7",
+    "experience": "7 years"
+  },
+  {
+    "name": "Vanshika Swaroop",
+    "location": "Sector 5, Wave City",
+    "qualification": "Class 12 (CBSE); pursuing B.Com (Hons.) at CCS University",
+    "subjects": "Early-years and primary teaching",
+    "classes": "Pre-Nursery–Class 2",
+    "experience": "1.5 years home tuition; play-school teaching"
+  }
+];
 const grid = document.getElementById('profileGrid');
 const empty = document.getElementById('emptyState');
 const count = document.getElementById('profileCount');
@@ -102,7 +363,7 @@ function renderProfiles(){
  });
  grid.innerHTML=filtered.map((t,i)=>`
  <article class="tutor-card">
-  <div class="tutor-ribbon">✓ VERIFIED TUTOR · PROFILE ${t.id||''}</div>
+  <div class="tutor-ribbon">TUTOR NETWORK PROFILE · ${t.id||''}</div>
   <div class="tutor-body">
    <div class="tutor-top"><div class="tutor-avatar">${(t.name||'T').trim().charAt(0).toUpperCase()}</div><div><div class="tutor-name">${t.name}</div><div class="tutor-meta">${t.qualification||'Qualification shared on request'} · ${t.experience||'Experience not listed'}</div><div class="tutor-location">⌖ ${t.location||'Location to be confirmed'}</div></div></div>
    <div class="tutor-facts">
