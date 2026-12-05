@@ -1,0 +1,1 @@
+Deployment trigger file. The Pages project root is payment-portal; remove this nested trigger file after confirming the first build.
