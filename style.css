@@ -218,3 +218,60 @@ header nav a:hover{color:#dfffad;background:rgba(183,243,74,.1)}
 @media(max-width:390px){
   header nav a{font-size:9px;padding:5px 3px}
 }
+
+
+/* Unified forest-glass theme across the complete home page */
+header .brand{
+  display:flex!important;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-width:0;
+  font-size:clamp(25px,5vw,42px)!important;
+  line-height:1.05!important;
+  letter-spacing:.11em!important;
+  font-weight:900!important;
+  color:#f2fff3!important;
+  text-align:center;
+  padding:8px 0 10px;
+}
+header .brand::before{display:none!important;content:none!important}
+header .brand span{
+  display:inline!important;
+  color:#b7f34a!important;
+}
+header .brand small{
+  display:block!important;
+  margin-top:8px!important;
+  font-size:clamp(9px,1.5vw,12px)!important;
+  line-height:1.2!important;
+  letter-spacing:.22em!important;
+  color:#b8cbbd!important;
+}
+header nav{width:100%;justify-content:center}
+.online-section{
+  background:radial-gradient(ellipse at 15% 0%,rgba(90,135,51,.14),transparent 45%),#0a2018!important;
+  color:#eef7ee!important;
+}
+.online-section h2{color:#f0faef!important}
+.online-section .highlight{color:#b7f34a!important}
+.online-section>p:not(.eyebrow){color:#a5b9ad!important}
+.online-details article{
+  background:linear-gradient(145deg,rgba(21,51,39,.92),rgba(10,31,23,.94))!important;
+  border-color:rgba(187,235,199,.14)!important;
+}
+.demo-form{
+  background:linear-gradient(145deg,rgba(21,51,39,.96),rgba(10,31,23,.98))!important;
+  border-color:rgba(187,235,199,.14)!important;
+}
+.demo-form label{color:#e2f0e5!important}
+.demo-form input,.demo-form select,.demo-form textarea{
+  background:#081b14!important;color:#edf7ef!important;
+  border-color:rgba(187,235,199,.2)!important;
+}
+.demo-form button{background:#b7f34a!important;color:#13200c!important}
+@media(max-width:760px){
+  header .brand{font-size:clamp(23px,7vw,32px)!important;padding:7px 0!important}
+  header .brand small{font-size:9px!important;letter-spacing:.16em!important}
+}
