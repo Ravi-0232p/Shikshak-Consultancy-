@@ -165,3 +165,56 @@ footer b,footer strong{color:#f1fff2}footer a{color:var(--orange)}
 .cookie-banner p{color:var(--muted)}
 .skip-link{background:#10271d;color:#fff;border-color:var(--orange)}
 @media(max-width:760px){header{background:rgba(5,20,15,.96)}}
+
+
+/* Header correction: full-width official SHIKSHAK brand lockup */
+header{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:center;
+  gap:10px;
+  padding:12px clamp(12px,3vw,36px) 14px;
+  background:#061b13;
+  border-bottom:1px solid rgba(186,229,195,.16);
+}
+header .brand{
+  display:flex!important;
+  width:100%;
+  min-width:0;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:0;
+  margin:0 auto;
+}
+header .brand::before{
+  width:min(100%,560px)!important;
+  max-width:100%;
+  height:clamp(112px,18vw,170px)!important;
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+  background-size:contain!important;
+}
+header nav{
+  width:100%;
+  justify-content:center;
+  gap:clamp(2px,0.55vw,8px);
+  padding-top:4px;
+  border-top:1px solid rgba(186,229,195,.12);
+}
+header nav a{
+  color:#d6e6da;
+  font-size:clamp(10px,1vw,13px);
+  padding:8px clamp(5px,.8vw,11px);
+}
+header nav a:hover{color:#dfffad;background:rgba(183,243,74,.1)}
+@media(max-width:760px){
+  header{padding:10px 10px 12px;gap:8px}
+  header .brand::before{width:100%!important;height:clamp(105px,29vw,150px)!important}
+  header nav{gap:1px}
+  header nav a{font-size:10px;padding:6px 5px}
+}
+@media(max-width:390px){
+  header nav a{font-size:9px;padding:5px 3px}
+}
