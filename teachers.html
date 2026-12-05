@@ -34,7 +34,7 @@ SHIKSHAK <span>CONSULTANCY</span>
 
 <p>Join SHIKSHAK CONSULTANCY and connect with home tuition opportunities. Share your teaching profile with our team.</p>
 
-<form data-whatsapp="917393811693">
+<form id="teacher-form">
 
 <label>Full name</label>
 <input name="Name" required>
@@ -59,9 +59,12 @@ SHIKSHAK <span>CONSULTANCY</span>
 
 <button class="btn" type="submit">Register on WhatsApp</button>
 
+<label><input type="checkbox" name="privacyConsent" value="yes" required> I agree that SHIKSHAK CONSULTANCY may use these details to respond to my registration. *</label>
+<label><input type="checkbox" name="marketingConsent" value="yes"> I would also like to receive optional teaching opportunity updates.</label>
+<button class="btn" id="teacher-submit" type="submit">Submit Teacher Registration</button>
 </form>
 
-<p class="note">After submitting, WhatsApp will open with your registration details. Our team will contact you regarding suitable teaching opportunities.</p>
+<p class="note" id="teacher-status">Your contact details are kept private and are not displayed publicly.</p>
 
 <p><strong>Looking for active tuition requirements?</strong></p>
 <a class="btn" href="leads.html">View Available Leads</a>
@@ -75,6 +78,48 @@ SHIKSHAK <span>CONSULTANCY</span>
 <p>Teacher Enquiries: <a href="https://wa.me/917393811693">7393811693</a></p>
 </footer>
 
+<script>
+const teacherForm = document.getElementById("teacher-form");
+teacherForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!teacherForm.reportValidity()) return;
+  const data = new FormData(teacherForm);
+  const payload = {
+    enquiry_type: "Teacher / Tutor",
+    name: String(data.get("Name") || "").trim(),
+    phone: String(data.get("Mobile") || "").trim(),
+    qualification: String(data.get("Qualification") || "").trim(),
+    experience: String(data.get("Experience") || "").trim(),
+    subjects: String(data.get("Classes and subjects") || "").trim(),
+    locations: String(data.get("Locations") || "").trim(),
+    availability: String(data.get("Availability") || "").trim(),
+    privacy_consent: data.get("privacyConsent") === "yes",
+    marketing_consent: data.get("marketingConsent") === "yes"
+  };
+  const button = document.getElementById("teacher-submit");
+  const status = document.getElementById("teacher-status");
+  button.disabled = true;
+  button.textContent = "Submitting...";
+  try {
+    const response = await fetch("https://irvxqlrbbshxmrjlaeby.supabase.co/functions/v1/website-enquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.error || "Submission failed");
+    status.textContent = "Your registration has been received. Our team will contact you.";
+    const msg = ["SHIKSHAK CONSULTANCY - Teacher Registration", "Name: " + payload.name, "Mobile: " + payload.phone, "Qualification: " + payload.qualification, "Experience: " + payload.experience, "Subjects: " + payload.subjects, "Locations: " + payload.locations].join("\\n");
+    window.open("https://wa.me/917393811693?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    teacherForm.reset();
+    button.textContent = "Registration Received";
+  } catch (error) {
+    status.textContent = error.message || "Could not submit. Please contact us on WhatsApp.";
+    button.disabled = false;
+    button.textContent = "Try Again";
+  }
+});
+</script>
 <script src="main.js"></script>
 <script src="compliance.js"></script>
 </body>
