@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ravi-0232p.github.io/Shikshak-Consultancy-/sitemap.xml
+Sitemap: https://shikshak-consultancy.pages.dev/sitemap.xml
