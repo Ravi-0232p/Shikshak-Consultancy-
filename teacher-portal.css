@@ -82,3 +82,22 @@
  .portal-page .chat-form{padding:12px;gap:8px}
  .portal-page .chat-form .btn{width:auto!important;min-width:70px}
 }
+
+
+/* WhatsApp-style conversation surface and composer */
+.portal-page .profile-assistant{background:#0b2118!important;border:1px solid rgba(37,211,102,.22)!important}
+.portal-page .whatsapp-chat-header{background:#075e54!important;min-height:76px}
+.portal-page .whatsapp-chat-header .assistant-icon{width:48px;height:48px;min-width:48px;border:2px solid rgba(255,255,255,.5)!important}
+.portal-page .whatsapp-chat-brand h2{color:#fff!important;font-size:15px!important}
+.portal-page .whatsapp-chat-brand p{color:#d6f5e9!important}
+.portal-page .online-dot{background:#25d366!important;box-shadow:0 0 8px rgba(37,211,102,.6)}
+.portal-page .chat-header-tag{color:#e4fff3!important;border-color:rgba(255,255,255,.35)!important}
+.portal-page .chat-messages{background-color:#0b2118!important;background-image:radial-gradient(rgba(255,255,255,.055) .8px,transparent .8px)!important;background-size:18px 18px!important;min-height:320px!important}
+.portal-page .chat-bubble.bot{background:#1f352c!important;color:#f3fff7!important;border-radius:4px 14px 14px 14px!important}
+.portal-page .chat-bubble.user{background:#d9fdd3!important;color:#10251a!important;border-radius:14px 4px 14px 14px!important}
+.portal-page .chat-form{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;padding:12px 14px!important;background:#102b20!important}
+.portal-page .chat-form input{flex:1!important;min-width:0!important;border:0!important;border-radius:999px!important;background:#f7fff9!important;color:#17251d!important;-webkit-text-fill-color:#17251d!important;min-height:48px!important}
+.portal-page .chat-form input::placeholder{color:#687a6e!important}
+.portal-page .chat-form .whatsapp-send{display:grid!important;place-items:center!important;flex:0 0 48px!important;width:48px!important;min-width:48px!important;height:48px!important;min-height:48px!important;padding:0!important;border-radius:50%!important;background:#25d366!important;color:#063b27!important;font-size:23px!important}
+.portal-page #profileMessage{background:#102b20!important;color:#c5ff65!important;padding:0 16px 12px!important;margin:0!important}
+@media(max-width:760px){.portal-page .chat-form{flex-direction:row!important}.portal-page .chat-form .whatsapp-send{width:48px!important}}
