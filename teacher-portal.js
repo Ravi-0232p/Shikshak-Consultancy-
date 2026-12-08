@@ -211,7 +211,7 @@ async function loadLeads() {
     const title = document.createElement('h3'); title.textContent = safeText(lead.class, 'Tuition requirement');
     card.append(ref, title);
     const fields = [
-      ['Location', lead.location], ['Subjects', lead.subjects], ['Duration', lead.duration],
+      ['Location', lead.location], ['Subjects', displaySubjects(lead.subjects)], ['Duration', lead.duration],
       ['Days / week', lead.days_per_week], ['Timing', lead.timing], ['Fee', lead.fee],
       ['Teacher preference', lead.gender_preference], ['Special requirement', lead.special_requirements],
       ['Mode', lead.mode]
@@ -246,7 +246,7 @@ async function sendInterest(lead, button) {
     'Enquiry: ' + safeText(lead.enquiry_ref),
     'Class: ' + safeText(lead.class),
     'Location: ' + safeText(lead.location),
-    'Subjects: ' + safeText(lead.subjects),
+    'Subjects: ' + displaySubjects(lead.subjects),
     'Teacher: ' + safeText(currentProfile?.full_name, 'Registered teacher'),
     'Teacher WhatsApp: ' + safeText(currentProfile?.whatsapp_number),
     'I am interested in this tuition requirement. Please guide me on the next step.'
