@@ -142,8 +142,15 @@ async function initDashboard() {
     $('refreshLeads').addEventListener('click', loadLeads);
     $('editProfileButton').addEventListener('click', () => startAssistant(true));
     const sendButton = $('chatSendButton');
-    sendButton.addEventListener('click', handleChatSubmit);
-    form.addEventListener('submit', handleChatSubmit);
+    // Assign DOM0 handlers as a direct, mobile-friendly fallback for the round Send control.
+    sendButton.onclick = handleChatSubmit;
+    form.onsubmit = handleChatSubmit;
+    $('chatAnswer').onkeydown = (event) => {
+      if (event.key === 'Enter' && !event.shiftKey && $('chatAnswer').type !== 'file') {
+        event.preventDefault();
+        handleChatSubmit(event);
+      }
+    };
 
     panel.hidden = false;
     opportunities.hidden = true;
