@@ -101,3 +101,13 @@
 .portal-page .chat-form .whatsapp-send{display:grid!important;place-items:center!important;flex:0 0 48px!important;width:48px!important;min-width:48px!important;height:48px!important;min-height:48px!important;padding:0!important;border-radius:50%!important;background:#25d366!important;color:#063b27!important;font-size:23px!important}
 .portal-page #profileMessage{background:#102b20!important;color:#c5ff65!important;padding:0 16px 12px!important;margin:0!important}
 @media(max-width:760px){.portal-page .chat-form{flex-direction:row!important}.portal-page .chat-form .whatsapp-send{width:48px!important}}
+
+
+/* WhatsApp typing indicator and responsive send feedback */
+.portal-page .typing-bubble{display:flex!important;align-items:center;gap:5px;min-width:54px;min-height:34px;padding:13px 16px!important}
+.portal-page .typing-bubble span{display:block;width:7px;height:7px;border-radius:50%;background:#b8d6c3;animation:shikshakTyping 1s infinite ease-in-out}
+.portal-page .typing-bubble span:nth-child(2){animation-delay:.15s}
+.portal-page .typing-bubble span:nth-child(3){animation-delay:.3s}
+@keyframes shikshakTyping{0%,60%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-5px);opacity:1}}
+.portal-page .chat-form .whatsapp-send:disabled{opacity:.55;cursor:wait;filter:saturate(.6)}
+.portal-page .chat-form input:disabled{opacity:.72;cursor:wait}
