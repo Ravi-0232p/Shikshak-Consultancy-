@@ -107,6 +107,8 @@ let currentUser = null;
 let currentProfile = null;
 let answers = {};
 let questionIndex = 0;
+let chatSubmitting = false;
+let typingTimer = null;
 
 let dashboardInitStarted = false;
 async function initDashboard() {
@@ -139,14 +141,9 @@ async function initDashboard() {
     });
     $('refreshLeads').addEventListener('click', loadLeads);
     $('editProfileButton').addEventListener('click', () => startAssistant(true));
-    $('chatSendButton').addEventListener('click', () => form.requestSubmit());
-    form.addEventListener('submit', (event) => {
-      submitAnswer(event).catch((error) => {
-        const input = $('chatAnswer');
-        if (input) input.disabled = false;
-        message('profileMessage', 'Could not submit this answer: ' + (error?.message || 'Please try again.'), true);
-      });
-    });
+    const sendButton = $('chatSendButton');
+    sendButton.addEventListener('click', handleChatSubmit);
+    form.addEventListener('submit', handleChatSubmit);
 
     panel.hidden = false;
     opportunities.hidden = true;
@@ -186,26 +183,64 @@ function startAssistant(editing) {
   addBubble('Namaste ' + safeText(currentUser.user_metadata?.full_name, 'Teacher') + '! I am the SHIKSHAK profile assistant. I will collect the same details as the tutor registration form, one question at a time.', 'bot');
   askQuestion();
 }
+function addTypingBubble() {
+  const bubble = document.createElement('div');
+  bubble.className = 'chat-bubble bot typing-bubble';
+  bubble.setAttribute('aria-label', 'SHIKSHAK is typing');
+  bubble.innerHTML = '<span></span><span></span><span></span>';
+  $('chatMessages').appendChild(bubble);
+  $('chatMessages').scrollTop = $('chatMessages').scrollHeight;
+  return bubble;
+}
 function askQuestion() {
-  if (questionIndex >= questions.length) { saveProfile(); return; }
+  if (typingTimer) clearTimeout(typingTimer);
+  if (questionIndex >= questions.length) {
+    saveProfile().catch(error => message('profileMessage', 'Could not save your profile: ' + (error?.message || 'Please try again.'), true));
+    return;
+  }
   const q = questions[questionIndex];
-  addBubble(q.prompt, 'bot');
   const input = $('chatAnswer');
-  input.type = q.type || 'text';
-  input.multiple = !!q.photos;
-  input.accept = q.photos ? 'image/jpeg,image/png,image/webp' : '';
-  input.value = '';
-  if (!q.photos) {
-    const old = answers[q.key];
-    input.value = old === null || old === undefined ? '' : String(old);
+  input.disabled = true;
+  const typing = addTypingBubble();
+  typingTimer = window.setTimeout(() => {
+    typing.remove();
+    addBubble(q.prompt, 'bot');
+    input.type = q.type || 'text';
+    input.multiple = !!q.photos;
+    input.accept = q.photos ? 'image/jpeg,image/png,image/webp' : '';
+    input.value = '';
+    if (!q.photos) {
+      const old = answers[q.key];
+      input.value = old === null || old === undefined ? '' : String(old);
+    }
+    input.placeholder = q.placeholder || 'Type your answer...';
+    input.required = false;
+    input.disabled = false;
+    if (q.photos && Array.isArray(answers.photo_paths) && answers.photo_paths.length >= 2) {
+      message('profileMessage', 'You already have ' + answers.photo_paths.length + ' saved photo(s). Choose 2–3 new photos to replace them, or leave the selection empty to keep the existing photos.');
+    } else {
+      message('profileMessage', '');
+    }
+    if (window.matchMedia && window.matchMedia('(min-width: 768px)').matches) input.focus();
+  }, 550);
+}
+async function handleChatSubmit(event) {
+  event.preventDefault();
+  if (chatSubmitting) return;
+  chatSubmitting = true;
+  const input = $('chatAnswer');
+  const button = $('chatSendButton');
+  if (button) button.disabled = true;
+  try {
+    await submitAnswer(event);
+  } catch (error) {
+    if (input) input.disabled = false;
+    message('profileMessage', 'Message could not be sent: ' + (error?.message || 'Please check your connection and try again.'), true);
+    addBubble('Sorry, your answer was not sent. Please try again.', 'bot');
+  } finally {
+    chatSubmitting = false;
+    if (button) button.disabled = false;
   }
-  input.placeholder = q.placeholder || 'Type your answer...';
-  input.required = false;
-  input.disabled = false;
-  if (q.photos && Array.isArray(answers.photo_paths) && answers.photo_paths.length >= 2) {
-    message('profileMessage', 'You already have ' + answers.photo_paths.length + ' saved photo(s). Choose 2–3 new photos to replace them, or leave the selection empty to keep the existing photos.');
-  }
-  if (window.matchMedia && window.matchMedia('(min-width: 768px)').matches) input.focus();
 }
 function parseAnswer(q, value) {
   if (q.key === 'age' || q.key === 'experience_years') return value === '' ? null : Number(value);
