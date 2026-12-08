@@ -139,7 +139,14 @@ async function initDashboard() {
     });
     $('refreshLeads').addEventListener('click', loadLeads);
     $('editProfileButton').addEventListener('click', () => startAssistant(true));
-    form.addEventListener('submit', submitAnswer);
+    $('chatSendButton').addEventListener('click', () => form.requestSubmit());
+    form.addEventListener('submit', (event) => {
+      submitAnswer(event).catch((error) => {
+        const input = $('chatAnswer');
+        if (input) input.disabled = false;
+        message('profileMessage', 'Could not submit this answer: ' + (error?.message || 'Please try again.'), true);
+      });
+    });
 
     panel.hidden = false;
     opportunities.hidden = true;
