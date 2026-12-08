@@ -112,42 +112,55 @@ let dashboardInitStarted = false;
 async function initDashboard() {
   if (dashboardInitStarted) return;
   dashboardInitStarted = true;
-  let session = null;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    const result = await supabase.auth.getSession();
-    session = result.data?.session || null;
-    if (session) break;
-    if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 350));
-  }
-  if (!session) {
-    $('assistantPanel').hidden = false;
-    $('opportunitiesPanel').hidden = true;
-    $('chatForm').hidden = true;
-    message('profileMessage', 'Your login session could not be restored. Please open Teacher Login and sign in again. Your existing account and saved data have not been deleted.', true);
-    return;
-  }
-  currentUser = session.user;
-  $('signedInEmail').textContent = currentUser.email || '';
-  $('logoutButton').addEventListener('click', async () => {
-    await supabase.auth.signOut();
-    location.replace('teacher-login.html');
-  });
-  $('refreshLeads').addEventListener('click', loadLeads);
-  $('editProfileButton').addEventListener('click', () => startAssistant(true));
-  $('chatForm').addEventListener('submit', submitAnswer);
+  const panel = $('assistantPanel');
+  const form = $('chatForm');
+  const opportunities = $('opportunitiesPanel');
+  try {
+    let session = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const result = await supabase.auth.getSession();
+      session = result.data?.session || null;
+      if (session) break;
+      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 350));
+    }
+    if (!session) {
+      panel.hidden = false;
+      opportunities.hidden = true;
+      form.hidden = true;
+      message('profileMessage', 'Your login session could not be restored. Please open Teacher Login and sign in again. Your saved data has not been deleted.', true);
+      addBubble('Please sign in again to start or update your teacher profile.', 'bot');
+      return;
+    }
+    currentUser = session.user;
+    $('signedInEmail').textContent = currentUser.email || '';
+    $('logoutButton').addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      location.replace('teacher-login.html');
+    });
+    $('refreshLeads').addEventListener('click', loadLeads);
+    $('editProfileButton').addEventListener('click', () => startAssistant(true));
+    form.addEventListener('submit', submitAnswer);
 
-  const { data, error } = await supabase.from('teacher_portal_profiles').select('*').eq('user_id', currentUser.id).maybeSingle();
-  if (error) { message('profileMessage', 'Could not load your profile: ' + error.message, true); return; }
-  currentProfile = data;
-  if (data) {
-    $('assistantPanel').hidden = true;
-    $('opportunitiesPanel').hidden = false;
-    await loadLeads();
-  } else {
-    startAssistant(false);
+    panel.hidden = false;
+    opportunities.hidden = true;
+    addBubble('Loading your teacher profile...', 'bot');
+    const { data, error } = await supabase.from('teacher_portal_profiles').select('*').eq('user_id', currentUser.id).maybeSingle();
+    if (error) {
+      $('chatMessages').replaceChildren();
+      message('profileMessage', 'Could not load your profile: ' + error.message, true);
+      addBubble('Your profile could not be loaded. Please refresh once or contact SHIKSHAK support.', 'bot');
+      return;
+    }
+    currentProfile = data;
+    startAssistant(!!data);
+  } catch (error) {
+    panel.hidden = false;
+    opportunities.hidden = true;
+    form.hidden = false;
+    message('profileMessage', 'The profile assistant could not start: ' + (error?.message || 'Unknown error'), true);
+    addBubble('The profile assistant encountered an error. Your account and saved information are safe. Please refresh the page.', 'bot');
   }
 }
-
 function addBubble(text, type) {
   const bubble = document.createElement('div');
   bubble.className = 'chat-bubble ' + type;
