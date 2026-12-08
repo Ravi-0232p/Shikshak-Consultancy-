@@ -64,6 +64,9 @@
     <label>Monthly Budget</label>
     <input name="budget" placeholder="e.g. ₹3000–₹5000">
 
+    <label><input type="checkbox" name="privacyConsent" value="yes" required> I agree that SHIKSHAK CONSULTANCY may use these details to respond to this enquiry. *</label>
+    <label><input type="checkbox" name="marketingConsent" value="yes"> I would also like to receive optional tuition updates on WhatsApp.</label>
+
     <button class="btn" id="submit-btn" type="submit">
       Submit Parent Enquiry
     </button>
@@ -85,104 +88,70 @@
 </footer>
 
 <script>
-const API = "https://script.google.com/macros/s/AKfycbw4SVIn_jqj2hcW7oyWu8tups_2hRrymQ6rAUADKjvU6vJX1t4gZbJeEiA7xa_pNlKd/exec";
-
 const form = document.getElementById("parent-form");
 const submitBtn = document.getElementById("submit-btn");
 const statusBox = document.getElementById("form-status");
 
-form.addEventListener("submit", function(event) {
+form.addEventListener("submit", async function(event) {
   event.preventDefault();
-
-  if (!form.checkValidity()) {
-    form.reportValidity();
-    return;
-  }
+  if (!form.reportValidity()) return;
 
   const data = new FormData(form);
   const phone = String(data.get("parentWhatsApp") || "").trim();
-  const digits = phone.replace(/\D/g, "");
-
+  const digits = phone.replace(/\\D/g, "");
   if (digits.length < 10 || digits.length > 13) {
     alert("Please enter a valid WhatsApp number.");
     return;
   }
 
   const payload = {
-    action: "parentEnquiry",
-    parentName: String(data.get("parentName") || "").trim(),
-    parentWhatsApp: phone,
+    enquiry_type: "Parent / Student",
+    name: String(data.get("parentName") || "").trim(),
+    phone,
     location: String(data.get("location") || "").trim(),
-    className: String(data.get("className") || "").trim(),
+    class_name: String(data.get("className") || "").trim(),
     subjects: String(data.get("subjects") || "").trim(),
     preference: String(data.get("preference") || ""),
     days: String(data.get("days") || ""),
     timing: String(data.get("timing") || ""),
     duration: String(data.get("duration") || ""),
     budget: String(data.get("budget") || ""),
-    privacyConsent: data.get("privacyConsent") === "yes",
-    marketingConsent: data.get("marketingConsent") === "yes"
+    privacy_consent: data.get("privacyConsent") === "yes",
+    marketing_consent: data.get("marketingConsent") === "yes"
   };
-
-  const message = [
-    "SHIKSHAK CONSULTANCY - New Parent Enquiry",
-    "",
-    "Parent Name: " + payload.parentName,
-    "WhatsApp: " + payload.parentWhatsApp,
-    "Location: " + payload.location,
-    "Class: " + payload.className,
-    "Subjects: " + payload.subjects,
-    "Preference: " + payload.preference,
-    "Days: " + payload.days,
-    "Timing: " + payload.timing,
-    "Duration: " + payload.duration,
-    "Budget: " + payload.budget,
-    "Enquiry consent: " + (payload.privacyConsent ? "Yes" : "No"),
-    "Optional updates: " + (payload.marketingConsent ? "Yes" : "No")
-  ].join("\n");
-
-  const whatsappURL =
-    "https://wa.me/917348732205?text=" +
-    encodeURIComponent(message);
-
-  const whatsappTab = window.open("about:blank", "_blank");
 
   submitBtn.disabled = true;
   submitBtn.textContent = "Submitting...";
+  statusBox.textContent = "Saving your enquiry securely...";
 
-  fetch(API, {
-    method: "POST",
-    mode: "no-cors",
-    headers: {
-      "Content-Type": "text/plain;charset=UTF-8"
-    },
-    body: JSON.stringify(payload),
-    keepalive: true
-  }).then(function() {
-    statusBox.textContent =
-      "Enquiry submission request sent. Please complete your WhatsApp message. We will verify the Sheet record separately.";
+  try {
+    const response = await fetch("https://irvxqlrbbshxmrjlaeby.supabase.co/functions/v1/website-enquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.error || "Submission failed");
 
-    submitBtn.textContent = "Request Submitted";
+    statusBox.textContent = "Your enquiry has been received. Our team will contact you shortly.";
+    submitBtn.textContent = "Enquiry Received";
 
-    if (whatsappTab) {
-      whatsappTab.location.href = whatsappURL;
-    } else {
-      window.location.href = whatsappURL;
-    }
-
-  }).catch(function() {
-    statusBox.textContent =
-      "Submission could not be confirmed. Please contact our team on WhatsApp.";
-
+    const message = [
+      "SHIKSHAK CONSULTANCY - Parent Enquiry",
+      "Parent: " + payload.name,
+      "WhatsApp: " + payload.phone,
+      "Location: " + payload.location,
+      "Class: " + payload.class_name,
+      "Subjects: " + payload.subjects,
+      "Timing: " + payload.timing
+    ].join("\\n");
+    window.open("https://wa.me/917348732205?text=" + encodeURIComponent(message), "_blank", "noopener");
+    form.reset();
+  } catch (error) {
+    statusBox.textContent = error.message || "We could not save your enquiry. Please contact us on WhatsApp.";
     submitBtn.disabled = false;
     submitBtn.textContent = "Try Again";
-
-    if (whatsappTab) {
-      whatsappTab.location.href = whatsappURL;
-    } else {
-      window.location.href = whatsappURL;
-    }
-  });
+  }
 });
 </script>
 
