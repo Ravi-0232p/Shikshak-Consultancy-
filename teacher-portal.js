@@ -187,7 +187,7 @@ function addTypingBubble() {
   const bubble = document.createElement('div');
   bubble.className = 'chat-bubble bot typing-bubble';
   bubble.setAttribute('aria-label', 'SHIKSHAK is typing');
-  bubble.innerHTML = '<span></span><span></span><span></span>';
+  bubble.textContent = '•••';
   $('chatMessages').appendChild(bubble);
   $('chatMessages').scrollTop = $('chatMessages').scrollHeight;
   return bubble;
