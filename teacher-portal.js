@@ -92,16 +92,15 @@ function switchTab(tab) {
 }
 
 const questions = [
-  { key: 'age', prompt: 'How old are you? (Optional)', placeholder: 'e.g. 24', optional: true },
-  { key: 'primary_area', prompt: 'Which area or locality do you live in? This will be your primary teaching area.', placeholder: 'e.g. Karol Bagh, Delhi' },
-  { key: 'nearby_areas', prompt: 'Which nearby areas can you travel to? Separate localities with commas.', placeholder: 'e.g. Paharganj, Patel Nagar, Rajendra Place', array: true, optional: true },
-  { key: 'qualification', prompt: 'What is your highest qualification?', placeholder: 'e.g. B.Ed, M.A. English, B.Sc.' },
-  { key: 'experience_years', prompt: 'How many years of teaching experience do you have? Enter 0 if you are a fresher.', placeholder: 'e.g. 3' },
-  { key: 'subjects', prompt: 'Which subjects can you teach? Separate subjects with commas.', placeholder: 'e.g. Mathematics, Science, English', array: true },
-  { key: 'classes', prompt: 'Which classes can you teach? Separate classes with commas.', placeholder: 'e.g. Class 1, Class 2, Class 5, Class 8', array: true },
-  { key: 'boards', prompt: 'Which boards or curricula can you teach? (Optional)', placeholder: 'e.g. CBSE, ICSE, State Board', array: true, optional: true },
-  { key: 'teaching_modes', prompt: 'Which teaching modes do you offer? Enter Home Tuition, Online, or Both.', placeholder: 'e.g. Home Tuition, Online', array: true },
-  { key: 'availability', prompt: 'What days and timings are you generally available?', placeholder: 'e.g. Monday to Saturday, after 4 PM', optional: true }
+  { key: 'full_name', prompt: 'What is your full name?', placeholder: 'Enter your full name', type: 'text' },
+  { key: 'whatsapp_number', prompt: 'What is your WhatsApp number?', placeholder: 'Enter your 10-digit WhatsApp number', type: 'tel' },
+  { key: 'primary_area', prompt: 'What is your current location in Delhi?', placeholder: 'e.g. Dwarka, Rohini, Uttam Nagar' },
+  { key: 'age', prompt: 'What is your age?', placeholder: 'Enter your age', type: 'number' },
+  { key: 'contact_email', prompt: 'What is your email ID? (Optional — leave blank to use your login email)', placeholder: 'name@example.com', type: 'email', optional: true },
+  { key: 'qualification', prompt: 'What is your highest qualification?', placeholder: 'e.g. B.A., B.Ed., M.Sc.' },
+  { key: 'experience_years', prompt: 'How many years of teaching experience do you have? (Optional)', placeholder: 'e.g. 2 or 0 for fresher', type: 'number', optional: true },
+  { key: 'subjects_classes', prompt: 'Which subjects and classes can you teach? Please mention both. Example: Mathematics (Classes 6–10), English (Classes 1–8).', placeholder: 'Subjects with classes you can teach', optional: true },
+  { key: 'photo_paths', prompt: 'Upload 2–3 clear, recent photographs. Accepted formats: JPG, PNG or WEBP; maximum 5 MB each.', type: 'file', photos: true }
 ];
 
 let currentUser = null;
@@ -158,12 +157,13 @@ function addBubble(text, type) {
 }
 function startAssistant(editing) {
   answers = currentProfile ? { ...currentProfile } : {};
+  if (currentProfile?.subjects_classes) answers.subjects_classes = currentProfile.subjects_classes;
   questionIndex = 0;
   $('chatMessages').replaceChildren();
   $('assistantPanel').hidden = false;
   $('opportunitiesPanel').hidden = true;
   message('profileMessage', editing ? 'Update your answers and save the revised profile.' : 'Let’s create your teacher profile.');
-  addBubble('Namaste ' + safeText(currentUser.user_metadata?.full_name, 'Teacher') + '! I am the SHIKSHAK profile assistant. I will ask a few short questions. Your answers are private.', 'bot');
+  addBubble('Namaste ' + safeText(currentUser.user_metadata?.full_name, 'Teacher') + '! I am the SHIKSHAK profile assistant. I will collect the same details as the tutor registration form, one question at a time.', 'bot');
   askQuestion();
 }
 function askQuestion() {
@@ -171,58 +171,138 @@ function askQuestion() {
   const q = questions[questionIndex];
   addBubble(q.prompt, 'bot');
   const input = $('chatAnswer');
-  const old = answers[q.key];
-  input.value = Array.isArray(old) ? old.join(', ') : (old ?? '');
-  input.placeholder = q.placeholder;
-  input.required = !q.optional;
-  // Do not force-focus on mobile: repeatedly opening the keyboard can look like page flicker.
+  input.type = q.type || 'text';
+  input.multiple = !!q.photos;
+  input.accept = q.photos ? 'image/jpeg,image/png,image/webp' : '';
+  input.value = '';
+  if (!q.photos) {
+    const old = answers[q.key];
+    input.value = old === null || old === undefined ? '' : String(old);
+  }
+  input.placeholder = q.placeholder || 'Type your answer...';
+  input.required = false;
+  input.disabled = false;
+  if (q.photos && Array.isArray(answers.photo_paths) && answers.photo_paths.length >= 2) {
+    message('profileMessage', 'You already have ' + answers.photo_paths.length + ' saved photo(s). Choose 2–3 new photos to replace them, or leave the selection empty to keep the existing photos.');
+  }
   if (window.matchMedia && window.matchMedia('(min-width: 768px)').matches) input.focus();
 }
 function parseAnswer(q, value) {
-  if (q.array) return value.split(',').map(v => v.trim()).filter(Boolean);
   if (q.key === 'age' || q.key === 'experience_years') return value === '' ? null : Number(value);
   return value.trim();
 }
 async function submitAnswer(event) {
   event.preventDefault();
   const q = questions[questionIndex];
-  const value = $('chatAnswer').value.trim();
-  if (!value && !q.optional) { message('profileMessage', 'Please answer this question to continue.', true); return; }
-  answers[q.key] = parseAnswer(q, value);
-  if (value) addBubble(value, 'user');
+  const input = $('chatAnswer');
+  if (q.photos) {
+    const files = Array.from(input.files || []);
+    const existing = Array.isArray(answers.photo_paths) ? answers.photo_paths : [];
+    if (files.length === 0 && existing.length >= 2 && existing.length <= 3) {
+      addBubble('Keeping my existing ' + existing.length + ' photograph(s).', 'user');
+    } else {
+      if (files.length < 2 || files.length > 3) {
+        message('profileMessage', 'Please select exactly 2 or 3 clear, recent photographs.', true);
+        return;
+      }
+      if (files.some(file => !['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024)) {
+        message('profileMessage', 'Each photo must be JPG, PNG or WEBP and no larger than 5 MB.', true);
+        return;
+      }
+      input.disabled = true;
+      message('profileMessage', 'Uploading your photographs securely...');
+      const paths = [];
+      for (const file of files) {
+        const extension = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+        const path = currentUser.id + '/' + crypto.randomUUID() + '.' + extension;
+        const { error } = await supabase.storage.from('teacher-profile-photos').upload(path, file, {
+          cacheControl: '3600', upsert: false, contentType: file.type
+        });
+        if (error) {
+          input.disabled = false;
+          message('profileMessage', 'Photo upload failed: ' + error.message + '. Please try again.', true);
+          return;
+        }
+        paths.push(path);
+      }
+      answers.photo_paths = paths;
+      addBubble('Uploaded ' + paths.length + ' photograph(s).', 'user');
+    }
+  } else {
+    const value = input.value.trim();
+    if (!value && !q.optional) {
+      message('profileMessage', 'This question is required. Please enter an answer.', true);
+      return;
+    }
+    if (q.key === 'whatsapp_number' && value.replace(/\D/g, '').length < 10) {
+      message('profileMessage', 'Please enter a valid WhatsApp number with at least 10 digits.', true);
+      return;
+    }
+    if (q.key === 'age' && (!Number.isInteger(Number(value)) || Number(value) < 1 || Number(value) > 100)) {
+      message('profileMessage', 'Please enter a valid age between 1 and 100.', true);
+      return;
+    }
+    if (q.key === 'experience_years' && value !== '' && (!Number.isFinite(Number(value)) || Number(value) < 0)) {
+      message('profileMessage', 'Please enter a valid number of experience years, or leave it blank.', true);
+      return;
+    }
+    answers[q.key] = parseAnswer(q, value);
+    if (value) addBubble(value, 'user');
+  }
   questionIndex++;
-  $('chatAnswer').value = '';
-  message('profileMessage', 'Saving your progress...');
+  input.value = '';
+  message('profileMessage', 'Answer received. Moving to the next question...');
   askQuestion();
 }
 async function saveProfile() {
+  const photos = Array.isArray(answers.photo_paths) ? answers.photo_paths : [];
+  if (photos.length < 2 || photos.length > 3) {
+    questionIndex = questions.findIndex(q => q.photos);
+    message('profileMessage', 'Please upload 2–3 clear, recent photographs before saving your profile.', true);
+    askQuestion();
+    return;
+  }
   message('profileMessage', 'Saving your teacher profile...');
   const metadata = currentUser.user_metadata || {};
+  const fullName = safeText(answers.full_name, metadata.full_name || currentProfile?.full_name);
+  const whatsapp = safeText(answers.whatsapp_number, metadata.whatsapp_number || currentProfile?.whatsapp_number);
+  const contactEmail = safeText(answers.contact_email, currentProfile?.email || currentUser.email);
+  const combined = safeText(answers.subjects_classes, currentProfile?.subjects_classes || '');
+  const subjectList = combined ? combined.split(/[;,]/).map(v => v.trim()).filter(Boolean) : (currentProfile?.subjects || []);
+  const classMatches = combined.match(/\b(?:class|classes|cls\.?)\s*\d{1,2}\b|\b(?:nursery|lkg|ukg|kg)\b/gi) || [];
+  const classList = [...new Set(classMatches.map(v => v.replace(/^classes?\s*/i, 'Class ').replace(/^cls\.?\s*/i, 'Class ')))];
   const payload = {
     user_id: currentUser.id,
-    full_name: safeText(metadata.full_name, currentProfile?.full_name || currentUser.email?.split('@')[0]),
-    whatsapp_number: safeText(metadata.whatsapp_number, currentProfile?.whatsapp_number),
-    email: currentUser.email,
-    age: answers.age ?? null,
-    primary_area: answers.primary_area,
-    nearby_areas: answers.nearby_areas || [],
-    qualification: answers.qualification,
-    experience_years: answers.experience_years ?? null,
-    subjects: answers.subjects || [],
-    classes: answers.classes || [],
-    boards: answers.boards || [],
-    teaching_modes: answers.teaching_modes || [],
-    availability: answers.availability || null,
+    full_name: fullName,
+    whatsapp_number: whatsapp,
+    email: contactEmail,
+    age: answers.age ?? currentProfile?.age ?? null,
+    primary_area: safeText(answers.primary_area, currentProfile?.primary_area),
+    nearby_areas: currentProfile?.nearby_areas || [],
+    qualification: safeText(answers.qualification, currentProfile?.qualification),
+    experience_years: answers.experience_years ?? currentProfile?.experience_years ?? null,
+    subjects_classes: combined || null,
+    subjects: subjectList,
+    classes: classList.length ? classList : (currentProfile?.classes || []),
+    boards: currentProfile?.boards || [],
+    teaching_modes: currentProfile?.teaching_modes || [],
+    availability: currentProfile?.availability || null,
+    photo_paths: photos,
     updated_at: new Date().toISOString()
   };
+  if (!payload.full_name || !payload.whatsapp_number || !payload.primary_area || !payload.qualification) {
+    message('profileMessage', 'Some required details are missing. Please update your profile and try again.', true);
+    return;
+  }
   const { error } = await supabase.from('teacher_portal_profiles').upsert(payload, { onConflict: 'user_id' });
   if (error) {
     message('profileMessage', 'Profile could not be saved: ' + error.message, true);
-    addBubble('I could not save this profile yet. Please check your connection and try again.', 'bot');
+    addBubble('I could not save this profile yet. Your answers are still on this screen. Please try again.', 'bot');
     return;
   }
+  await supabase.auth.updateUser({ data: { full_name: fullName, whatsapp_number: whatsapp } });
   currentProfile = payload;
-  addBubble('Your teacher profile has been saved. I am now finding tuition enquiries that match your area, subjects and classes.', 'bot');
+  addBubble('Your teacher profile and photographs have been saved securely. I am now finding tuition enquiries that match your area, subjects and classes.', 'bot');
   $('assistantPanel').hidden = true;
   $('opportunitiesPanel').hidden = false;
   await loadLeads();
