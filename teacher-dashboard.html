@@ -18,8 +18,12 @@
     <button type="button" class="btn outline-dark" id="editProfileButton">Update Profile</button>
   </section>
   <section class="portal-card profile-assistant" id="assistantPanel">
-    <div class="assistant-title"><span class="assistant-icon">SC</span><div><h2>Teacher Profile Assistant</h2><p>I'll ask a few questions, one at a time. Your answers are saved to your private profile.</p></div></div>
-    <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+    <div class="assistant-title whatsapp-chat-header">
+      <div class="assistant-icon" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" aria-label="SHIKSHAK logo"><rect x="2" y="2" width="60" height="60" rx="30" fill="#102b20"/><text x="32" y="39" text-anchor="middle" font-size="29" font-weight="800" fill="#f5fff5">शि</text><path d="M17 46h30" stroke="#f28b35" stroke-width="4" stroke-linecap="round"/></svg></div>
+      <div class="whatsapp-chat-brand"><h2>SHIKSHAK CONSULTANCY</h2><p><span class="online-dot"></span> Profile Assistant · Online</p></div>
+      <span class="chat-header-tag">TEACHER HELP</span>
+    </div>
+    <div id="chatMessages" class="chat-messages" aria-live="polite"><div class="chat-bubble bot">Namaste! Welcome to SHIKSHAK CONSULTANCY. What is your full name?</div></div>
     <form id="chatForm" class="chat-form">
       <label class="sr-only" for="chatAnswer">Your answer</label>
       <input id="chatAnswer" autocomplete="off" placeholder="Type your answer..." required>
