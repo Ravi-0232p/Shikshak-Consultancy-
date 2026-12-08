@@ -62,7 +62,16 @@ async function initLogin() {
       email, password,
       options: { data: { full_name: name, whatsapp_number: phone } }
     });
-    if (error) { message('authMessage', error.message, true); return; }
+    if (error) {
+      const text = String(error.message || '').toLowerCase();
+      if (error.code === 'user_already_exists' || text.includes('already registered') || text.includes('already been registered') || text.includes('duplicate key')) {
+        switchTab('login');
+        message('authMessage', 'This email already has an account. Please use the Login tab. If you have not verified your email yet, open the confirmation link sent to your inbox first.', true);
+      } else {
+        message('authMessage', error.message || 'Account creation failed. Please try again.', true);
+      }
+      return;
+    }
     if (data.session) {
       location.assign('teacher-dashboard.html');
     } else {
