@@ -60,7 +60,10 @@ async function initLogin() {
     message('authMessage', 'Creating your account...');
     const { data, error } = await supabase.auth.signUp({
       email, password,
-      options: { data: { full_name: name, whatsapp_number: phone } }
+      options: {
+        data: { full_name: name, whatsapp_number: phone },
+        emailRedirectTo: `${window.location.origin}/teacher-login.html`
+      }
     });
     if (error) {
       const text = String(error.message || '').toLowerCase();
