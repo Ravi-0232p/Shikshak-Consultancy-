@@ -89,22 +89,22 @@ create table if not exists public.teacher_interest_requests (
 alter table public.teacher_interest_requests enable row level security;
 grant select, insert on public.teacher_interest_requests to authenticated;
 
-create policy "Teachers create own portal profile" on public.teacher_portal_profiles
+drop policy if exists "Teachers create own portal profile" on public.teacher_portal_profiles;\ncreate policy "Teachers create own portal profile" on public.teacher_portal_profiles
 for insert to authenticated with check (user_id = (select auth.uid()));
-create policy "Teachers update own portal profile" on public.teacher_portal_profiles
+drop policy if exists "Teachers update own portal profile" on public.teacher_portal_profiles;\ncreate policy "Teachers update own portal profile" on public.teacher_portal_profiles
 for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
-create policy "Teachers and admins read permitted portal profiles" on public.teacher_portal_profiles
+drop policy if exists "Teachers and admins read permitted portal profiles" on public.teacher_portal_profiles;\ncreate policy "Teachers and admins read permitted portal profiles" on public.teacher_portal_profiles
 for select to authenticated using (
   user_id = (select auth.uid())
   or private.has_business_role('9f98e102-e6eb-412e-a674-f23a5d39c76f'::uuid, array['owner','admin'])
 );
 
-create policy "Teachers create own interest requests" on public.teacher_interest_requests
+drop policy if exists "Teachers create own interest requests" on public.teacher_interest_requests;\ncreate policy "Teachers create own interest requests" on public.teacher_interest_requests
 for insert to authenticated with check (
   user_id = (select auth.uid())
   and exists (select 1 from public.teacher_visible_leads v where v.id = lead_id)
 );
-create policy "Teachers and admins read permitted interest requests" on public.teacher_interest_requests
+drop policy if exists "Teachers and admins read permitted interest requests" on public.teacher_interest_requests;\ncreate policy "Teachers and admins read permitted interest requests" on public.teacher_interest_requests
 for select to authenticated using (
   user_id = (select auth.uid())
   or private.has_business_role('9f98e102-e6eb-412e-a674-f23a5d39c76f'::uuid, array['owner','admin'])
