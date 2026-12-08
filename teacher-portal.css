@@ -53,3 +53,32 @@
 .portal-page footer strong{color:#f4fff4!important}
 .portal-page footer a{color:#b7f34a!important}
 .portal-page .portal-card [hidden],.portal-page [hidden]{display:none!important}
+
+
+/* WhatsApp-inspired guided chat, retaining the SHIKSHAK forest-green brand */
+.portal-page .profile-assistant{padding:0!important;overflow:hidden;border-radius:20px!important}
+.portal-page .whatsapp-chat-header{display:flex;align-items:center;gap:13px;padding:16px 20px;background:#102b20;border-bottom:1px solid rgba(220,245,225,.12)}
+.portal-page .whatsapp-chat-header .assistant-icon{width:52px;height:52px;min-width:52px;padding:0;border-radius:50%;overflow:hidden;background:#071711!important;border:2px solid rgba(183,243,74,.45)}
+.portal-page .whatsapp-chat-header .assistant-icon svg{display:block;width:100%;height:100%}
+.portal-page .whatsapp-chat-brand{min-width:0;flex:1}
+.portal-page .whatsapp-chat-brand h2{font-size:15px;letter-spacing:.02em;margin:0!important;color:#f5fff5!important}
+.portal-page .whatsapp-chat-brand p{font-size:12px;margin:4px 0 0!important;color:#b6cdbb!important}
+.portal-page .online-dot{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#b7f34a;box-shadow:0 0 8px rgba(183,243,74,.55)}
+.portal-page .chat-header-tag{font-size:9px;letter-spacing:.12em;color:#b7f34a;border:1px solid rgba(183,243,74,.35);padding:6px 8px;border-radius:999px}
+.portal-page .chat-messages{margin:0!important;padding:22px 18px!important;min-height:270px;max-height:430px;overflow-y:auto;gap:14px;background-color:#0b2118;background-image:radial-gradient(rgba(190,222,198,.055) .8px,transparent .8px);background-size:18px 18px}
+.portal-page .chat-bubble{position:relative;max-width:min(84%,560px);padding:12px 15px!important;border-radius:13px!important;font-size:14px!important;line-height:1.55;box-shadow:0 2px 7px rgba(0,0,0,.13)}
+.portal-page .chat-bubble.bot{align-self:flex-start;background:#173a2b!important;color:#f1fff4!important;border:1px solid rgba(210,239,218,.12)!important;border-bottom-left-radius:4px!important}
+.portal-page .chat-bubble.user{align-self:flex-end;background:#b7f34a!important;color:#17230e!important;border:0!important;border-bottom-right-radius:4px!important}
+.portal-page .chat-form{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#102b20;border-top:1px solid rgba(220,245,225,.1)}
+.portal-page .chat-form input{min-height:48px;border-radius:999px!important;padding:12px 18px!important;background:#071711!important}
+.portal-page .chat-form .btn{min-width:82px;min-height:46px;border-radius:999px!important;font-weight:800}
+.portal-page #profileMessage{padding:0 18px 10px;margin:0!important;background:#102b20;color:#c5ff65!important}
+.portal-page .profile-assistant .portal-message:empty{display:none}
+@media(max-width:600px){
+ .portal-page .whatsapp-chat-header{padding:13px 14px}
+ .portal-page .chat-header-tag{display:none}
+ .portal-page .chat-messages{min-height:300px;padding:18px 12px!important}
+ .portal-page .chat-bubble{max-width:92%}
+ .portal-page .chat-form{padding:12px;gap:8px}
+ .portal-page .chat-form .btn{width:auto!important;min-width:70px}
+}
