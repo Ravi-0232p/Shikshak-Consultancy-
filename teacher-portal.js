@@ -200,7 +200,9 @@ function askQuestion() {
   }
   const q = questions[questionIndex];
   const input = $('chatAnswer');
+  const sendButton = $('chatSendButton');
   input.disabled = true;
+  if (sendButton) sendButton.disabled = true;
   const typing = addTypingBubble();
   typingTimer = window.setTimeout(() => {
     typing.remove();
@@ -216,6 +218,7 @@ function askQuestion() {
     input.placeholder = q.placeholder || 'Type your answer...';
     input.required = false;
     input.disabled = false;
+    if (sendButton) sendButton.disabled = false;
     if (q.photos && Array.isArray(answers.photo_paths) && answers.photo_paths.length >= 2) {
       message('profileMessage', 'You already have ' + answers.photo_paths.length + ' saved photo(s). Choose 2–3 new photos to replace them, or leave the selection empty to keep the existing photos.');
     } else {
@@ -239,7 +242,7 @@ async function handleChatSubmit(event) {
     addBubble('Sorry, your answer was not sent. Please try again.', 'bot');
   } finally {
     chatSubmitting = false;
-    if (button) button.disabled = false;
+    if (button) button.disabled = !!input?.disabled;
   }
 }
 function parseAnswer(q, value) {
