@@ -18,6 +18,13 @@ function message(id, text, isError = false) {
 function safeText(value, fallback = 'Not specified') {
   return value === null || value === undefined || String(value).trim() === '' ? fallback : String(value);
 }
+function displaySubjects(value) {
+  const raw = safeText(value, 'Not specified');
+  if (raw.startsWith('[')) {
+    try { const parsed = JSON.parse(raw); if (Array.isArray(parsed)) return parsed.join(', '); } catch (_) {}
+  }
+  return raw;
+}
 
 if (!isDashboard) initLogin();
 else initDashboard();
@@ -28,6 +35,7 @@ async function initLogin() {
 
   $('showLogin').addEventListener('click', () => switchTab('login'));
   $('showRegister').addEventListener('click', () => switchTab('register'));
+  if (new URLSearchParams(location.search).get('register') === '1') switchTab('register');
 
   $('loginForm').addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -213,7 +221,7 @@ async function loadLeads() {
     const fields = [
       ['Location', lead.location], ['Subjects', displaySubjects(lead.subjects)], ['Duration', lead.duration],
       ['Days / week', lead.days_per_week], ['Timing', lead.timing], ['Fee', lead.fee],
-      ['Teacher preference', lead.gender_preference], ['Special requirement', lead.special_requirements],
+      ['Teacher preference', lead.gender_preference],
       ['Mode', lead.mode]
     ];
     fields.forEach(([label, value]) => {
