@@ -142,15 +142,11 @@ async function initDashboard() {
     $('refreshLeads').addEventListener('click', loadLeads);
     $('editProfileButton').addEventListener('click', () => startAssistant(true));
     const sendButton = $('chatSendButton');
-    // Assign DOM0 handlers as a direct, mobile-friendly fallback for the round Send control.
-    sendButton.onclick = handleChatSubmit;
-    form.onsubmit = handleChatSubmit;
-    $('chatAnswer').onkeydown = (event) => {
-      if (event.key === 'Enter' && !event.shiftKey && $('chatAnswer').type !== 'file') {
-        event.preventDefault();
-        handleChatSubmit(event);
-      }
-    };
+    // One canonical submission path: native form submit for both tap and keyboard.
+    sendButton.type = 'submit';
+    sendButton.onclick = null;
+    form.onsubmit = null;
+    form.addEventListener('submit', handleChatSubmit, { once: false });
 
     panel.hidden = false;
     opportunities.hidden = true;
@@ -235,21 +231,22 @@ function askQuestion() {
   }, 550);
 }
 async function handleChatSubmit(event) {
-  event.preventDefault();
+  if (event) event.preventDefault();
   if (chatSubmitting) return;
-  chatSubmitting = true;
   const input = $('chatAnswer');
   const button = $('chatSendButton');
+  if (!input || input.disabled || !currentUser) return;
+  chatSubmitting = true;
   if (button) button.disabled = true;
   try {
     await submitAnswer(event);
   } catch (error) {
-    if (input) input.disabled = false;
+    input.disabled = false;
     message('profileMessage', 'Message could not be sent: ' + (error?.message || 'Please check your connection and try again.'), true);
     addBubble('Sorry, your answer was not sent. Please try again.', 'bot');
   } finally {
     chatSubmitting = false;
-    if (button) button.disabled = !!input?.disabled;
+    if (button) button.disabled = input.disabled;
   }
 }
 function parseAnswer(q, value) {
