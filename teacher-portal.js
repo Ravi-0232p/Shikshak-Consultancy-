@@ -7,7 +7,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
 });
 
 const $ = (id) => document.getElementById(id);
-const isDashboard = location.pathname.endsWith('teacher-dashboard.html');
+const isDashboard = /(?:^|\/)teacher-dashboard(?:\.html)?\/?$/.test(location.pathname);
 
 function message(id, text, isError = false) {
   const node = $(id);
