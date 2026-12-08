@@ -109,9 +109,24 @@ let currentProfile = null;
 let answers = {};
 let questionIndex = 0;
 
+let dashboardInitStarted = false;
 async function initDashboard() {
-  const { data: { session } } = await supabase.auth.getSession();
-  if (!session) { location.replace('teacher-login.html'); return; }
+  if (dashboardInitStarted) return;
+  dashboardInitStarted = true;
+  let session = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const result = await supabase.auth.getSession();
+    session = result.data?.session || null;
+    if (session) break;
+    if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 350));
+  }
+  if (!session) {
+    $('assistantPanel').hidden = false;
+    $('opportunitiesPanel').hidden = true;
+    $('chatForm').hidden = true;
+    message('profileMessage', 'Your login session could not be restored. Please open Teacher Login and sign in again. Your existing account and saved data have not been deleted.', true);
+    return;
+  }
   currentUser = session.user;
   $('signedInEmail').textContent = currentUser.email || '';
   $('logoutButton').addEventListener('click', async () => {
@@ -160,7 +175,8 @@ function askQuestion() {
   input.value = Array.isArray(old) ? old.join(', ') : (old ?? '');
   input.placeholder = q.placeholder;
   input.required = !q.optional;
-  input.focus();
+  // Do not force-focus on mobile: repeatedly opening the keyboard can look like page flicker.
+  if (window.matchMedia && window.matchMedia('(min-width: 768px)').matches) input.focus();
 }
 function parseAnswer(q, value) {
   if (q.array) return value.split(',').map(v => v.trim()).filter(Boolean);
