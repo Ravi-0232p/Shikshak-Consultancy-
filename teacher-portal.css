@@ -1,0 +1,116 @@
+.portal-page{background:#fffaf5;min-height:100vh}.portal-shell{max-width:1100px;margin:38px auto;padding:24px;display:grid;grid-template-columns:1fr minmax(320px,470px);gap:28px;align-items:center;min-height:65vh}.portal-intro{padding:24px}.portal-intro h1,.dashboard-heading h1{font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-.04em;color:#252525;margin:10px 0 16px}.portal-intro p{color:#686868}.portal-intro ul{padding-left:22px;color:#454545;line-height:2}.portal-card{background:#fff;border:1px solid #eee3d8;border-radius:20px;padding:26px;box-shadow:0 14px 38px rgba(37,37,37,.08)}.portal-tabs{display:flex;gap:8px;padding:5px;background:#fff4e9;border-radius:999px;margin-bottom:20px}.portal-tab{flex:1;border:0;background:transparent;padding:10px;border-radius:999px;font-weight:800;color:#6b625b;cursor:pointer}.portal-tab.active{background:#252525;color:#fff}.portal-card h2{margin:0 0 16px;color:#252525}.portal-card label{display:block;font-weight:750;font-size:13px;margin:13px 0 5px}.portal-card input,.chat-form input{width:100%;padding:13px 14px;border:1px solid #ded6cf;border-radius:10px;font:inherit}.portal-submit{width:100%;margin-top:18px}.portal-help,.portal-footnote{font-size:12px;color:#746c65}.portal-message{font-size:13px;color:#9b4b11;min-height:20px;margin:12px 0}.portal-footnote{line-height:1.6;margin-top:18px}.portal-footnote a{color:#cf6414}.portal-dashboard{max-width:1120px;margin:auto;padding:34px 20px 70px}.dashboard-heading,.opportunity-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.dashboard-heading h1{font-size:clamp(28px,4vw,40px)}.outline-dark{background:#fff;color:#252525;border:1px solid #d7c8ba;box-shadow:none}.profile-assistant{max-width:850px;margin:0 auto 34px}.assistant-title{display:flex;align-items:center;gap:14px}.assistant-title h2{margin:0}.assistant-title p{margin:3px 0;color:#746c65;font-size:13px}.assistant-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#252525;color:#ffad68;font-weight:900}.chat-messages{display:flex;flex-direction:column;gap:12px;margin:22px 0;max-height:330px;overflow:auto;padding:4px}.chat-bubble{max-width:88%;padding:12px 15px;border-radius:15px;font-size:14px;white-space:pre-wrap}.chat-bubble.bot{background:#fff4e9;color:#3c332c;align-self:flex-start;border-bottom-left-radius:4px}.chat-bubble.user{background:#252525;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}.chat-form{display:flex;gap:10px}.chat-form input{flex:1;min-width:0}.opportunities-panel{margin-top:32px}.opportunity-heading h2{margin:0 0 4px;font-size:28px}.lead-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.lead-card{background:#fff;border:1px solid #eee3d8;border-radius:16px;padding:20px;box-shadow:0 5px 20px rgba(37,37,37,.04)}.lead-card h3{margin:0 0 8px;color:#252525}.lead-card p{margin:6px 0;color:#5e5751;font-size:14px}.lead-card .lead-ref{font-size:11px;color:#9b4b11;font-weight:800;letter-spacing:.08em}.lead-card button{width:100%;margin-top:12px}.nav-button{border:0;background:transparent;color:#cf6414;font:inherit;font-size:13px;font-weight:750;padding:8px 12px;cursor:pointer}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:760px){.portal-shell{grid-template-columns:1fr;padding:16px;margin:16px auto}.portal-intro{padding:12px 6px}.dashboard-heading,.opportunity-heading{align-items:flex-start;flex-direction:column}.chat-form{flex-direction:column}.chat-form .btn{width:100%}.portal-dashboard{padding:22px 14px 50px}.portal-card{padding:20px}}
+
+/* Portal form theme isolation: override the site's global dark input styles. */
+.portal-page .portal-card{background:#fff!important;color:#252525!important}
+.portal-page .portal-card h2{color:#252525!important}
+.portal-page .portal-card label{color:#292929!important;opacity:1!important}
+.portal-page .portal-card input,
+.portal-page .portal-card input[type="email"],
+.portal-page .portal-card input[type="password"],
+.portal-page .portal-card input[type="tel"],
+.portal-page .chat-form input{
+  display:block;width:100%;min-height:48px;padding:13px 14px;
+  background:#fff!important;color:#252525!important;
+  -webkit-text-fill-color:#252525!important;caret-color:#252525;
+  border:1px solid #bdb5ad!important;border-radius:10px;
+  font:inherit;box-shadow:none!important;opacity:1!important;
+}
+.portal-page .portal-card input::placeholder,
+.portal-page .chat-form input::placeholder{color:#777!important;opacity:1!important}
+.portal-page .portal-card input:focus,
+.portal-page .chat-form input:focus{outline:3px solid rgba(183,243,74,.35);outline-offset:1px;border-color:#557a20!important}
+.portal-page .portal-card .portal-help,
+.portal-page .portal-card .portal-footnote{color:#625b55!important}
+.portal-page .portal-card .portal-message{color:#7a3d08!important}
+.portal-page .portal-card [hidden]{display:none!important}
+.portal-page .portal-card .portal-submit{background:#252525!important;color:#fff!important;border-color:#252525!important}
+.portal-page .portal-card .portal-tab{color:#514941!important}
+.portal-page .portal-card .portal-tab.active{color:#fff!important}
+.portal-page .portal-card a{color:#9a4b0b!important}
+@media(max-width:760px){.portal-page .portal-shell{grid-template-columns:1fr;width:100%;padding:12px;margin:12px auto}.portal-page .portal-card{padding:20px 18px}.portal-page .portal-card input{min-height:50px;font-size:16px}}
+
+
+/* SHIKSHAK unified forest-glass theme for Teacher Portal */
+.portal-page{background:radial-gradient(ellipse at 85% 0%,rgba(95,142,63,.14),transparent 34%),#071711!important;color:#edf7ef!important}
+.portal-page .portal-dashboard{color:#edf7ef!important}
+.portal-page .dashboard-heading h1,.portal-page .opportunity-heading h2{color:#f4fff4!important}
+.portal-page .eyebrow{color:#b7f34a!important}
+.portal-page .portal-help,.portal-page .assistant-title p{color:#aec2b4!important}
+.portal-page .portal-card,.portal-page .lead-card{background:linear-gradient(145deg,rgba(21,51,39,.96),rgba(8,27,19,.98))!important;border:1px solid rgba(195,232,203,.16)!important;color:#edf7ef!important;box-shadow:0 18px 48px rgba(0,0,0,.28)!important}
+.portal-page .portal-card h2,.portal-page .lead-card h3{color:#f0faf1!important}
+.portal-page .assistant-icon{background:rgba(183,243,74,.12)!important;color:#b7f34a!important;border:1px solid rgba(183,243,74,.28)}
+.portal-page .chat-bubble.bot{background:#153326!important;color:#eff8f0!important;border:1px solid rgba(195,232,203,.13)}
+.portal-page .chat-bubble.user{background:#b7f34a!important;color:#14200d!important}
+.portal-page .portal-card input,.portal-page .chat-form input{background:#071b13!important;color:#eff8f0!important;-webkit-text-fill-color:#eff8f0!important;border:1px solid rgba(195,232,203,.25)!important}
+.portal-page .portal-card input::placeholder,.portal-page .chat-form input::placeholder{color:#8ea697!important}
+.portal-page .portal-card input:focus,.portal-page .chat-form input:focus{outline:2px solid rgba(183,243,74,.35)!important;border-color:#b7f34a!important}
+.portal-page .btn{background:#b7f34a!important;color:#14200d!important;border:1px solid #b7f34a!important;box-shadow:none!important}
+.portal-page .btn.outline-dark{background:transparent!important;color:#eff8f0!important;border:1px solid rgba(220,240,225,.38)!important}
+.portal-page .nav-button{color:#b7f34a!important}
+.portal-page .lead-card p{color:#aec2b4!important}
+.portal-page .portal-message{color:#c5ff65!important}
+.portal-page footer{background:#04110c!important;color:#b8cbbd!important;border-top:1px solid rgba(195,232,203,.16)!important}
+.portal-page footer strong{color:#f4fff4!important}
+.portal-page footer a{color:#b7f34a!important}
+.portal-page .portal-card [hidden],.portal-page [hidden]{display:none!important}
+
+
+/* WhatsApp-inspired guided chat, retaining the SHIKSHAK forest-green brand */
+.portal-page .profile-assistant{padding:0!important;overflow:hidden;border-radius:20px!important}
+.portal-page .whatsapp-chat-header{display:flex;align-items:center;gap:13px;padding:16px 20px;background:#102b20;border-bottom:1px solid rgba(220,245,225,.12)}
+.portal-page .whatsapp-chat-header .assistant-icon{width:52px;height:52px;min-width:52px;padding:0;border-radius:50%;overflow:hidden;background:#071711!important;border:2px solid rgba(183,243,74,.45)}
+.portal-page .whatsapp-chat-header .assistant-icon svg{display:block;width:100%;height:100%}
+.portal-page .whatsapp-chat-brand{min-width:0;flex:1}
+.portal-page .whatsapp-chat-brand h2{font-size:15px;letter-spacing:.02em;margin:0!important;color:#f5fff5!important}
+.portal-page .whatsapp-chat-brand p{font-size:12px;margin:4px 0 0!important;color:#b6cdbb!important}
+.portal-page .online-dot{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#b7f34a;box-shadow:0 0 8px rgba(183,243,74,.55)}
+.portal-page .chat-header-tag{font-size:9px;letter-spacing:.12em;color:#b7f34a;border:1px solid rgba(183,243,74,.35);padding:6px 8px;border-radius:999px}
+.portal-page .chat-messages{margin:0!important;padding:22px 18px!important;min-height:270px;max-height:430px;overflow-y:auto;gap:14px;background-color:#0b2118;background-image:radial-gradient(rgba(190,222,198,.055) .8px,transparent .8px);background-size:18px 18px}
+.portal-page .chat-bubble{position:relative;max-width:min(84%,560px);padding:12px 15px!important;border-radius:13px!important;font-size:14px!important;line-height:1.55;box-shadow:0 2px 7px rgba(0,0,0,.13)}
+.portal-page .chat-bubble.bot{align-self:flex-start;background:#173a2b!important;color:#f1fff4!important;border:1px solid rgba(210,239,218,.12)!important;border-bottom-left-radius:4px!important}
+.portal-page .chat-bubble.user{align-self:flex-end;background:#b7f34a!important;color:#17230e!important;border:0!important;border-bottom-right-radius:4px!important}
+.portal-page .chat-form{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#102b20;border-top:1px solid rgba(220,245,225,.1)}
+.portal-page .chat-form input{min-height:48px;border-radius:999px!important;padding:12px 18px!important;background:#071711!important}
+.portal-page .chat-form .btn{min-width:82px;min-height:46px;border-radius:999px!important;font-weight:800}
+.portal-page #profileMessage{padding:0 18px 10px;margin:0!important;background:#102b20;color:#c5ff65!important}
+.portal-page .profile-assistant .portal-message:empty{display:none}
+@media(max-width:600px){
+ .portal-page .whatsapp-chat-header{padding:13px 14px}
+ .portal-page .chat-header-tag{display:none}
+ .portal-page .chat-messages{min-height:300px;padding:18px 12px!important}
+ .portal-page .chat-bubble{max-width:92%}
+ .portal-page .chat-form{padding:12px;gap:8px}
+ .portal-page .chat-form .btn{width:auto!important;min-width:70px}
+}
+
+
+/* WhatsApp-style conversation surface and composer */
+.portal-page .profile-assistant{background:#0b2118!important;border:1px solid rgba(37,211,102,.22)!important}
+.portal-page .whatsapp-chat-header{background:#075e54!important;min-height:76px}
+.portal-page .whatsapp-chat-header .assistant-icon{width:48px;height:48px;min-width:48px;border:2px solid rgba(255,255,255,.5)!important}
+.portal-page .whatsapp-chat-brand h2{color:#fff!important;font-size:15px!important}
+.portal-page .whatsapp-chat-brand p{color:#d6f5e9!important}
+.portal-page .online-dot{background:#25d366!important;box-shadow:0 0 8px rgba(37,211,102,.6)}
+.portal-page .chat-header-tag{color:#e4fff3!important;border-color:rgba(255,255,255,.35)!important}
+.portal-page .chat-messages{background-color:#0b2118!important;background-image:radial-gradient(rgba(255,255,255,.055) .8px,transparent .8px)!important;background-size:18px 18px!important;min-height:320px!important}
+.portal-page .chat-bubble.bot{background:#1f352c!important;color:#f3fff7!important;border-radius:4px 14px 14px 14px!important}
+.portal-page .chat-bubble.user{background:#d9fdd3!important;color:#10251a!important;border-radius:14px 4px 14px 14px!important}
+.portal-page .chat-form{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;padding:12px 14px!important;background:#102b20!important}
+.portal-page .chat-form input{flex:1!important;min-width:0!important;border:0!important;border-radius:999px!important;background:#f7fff9!important;color:#17251d!important;-webkit-text-fill-color:#17251d!important;min-height:48px!important}
+.portal-page .chat-form input::placeholder{color:#687a6e!important}
+.portal-page .chat-form .whatsapp-send{display:grid!important;place-items:center!important;flex:0 0 48px!important;width:48px!important;min-width:48px!important;height:48px!important;min-height:48px!important;padding:0!important;border-radius:50%!important;background:#25d366!important;color:#063b27!important;font-size:23px!important}
+.portal-page #profileMessage{background:#102b20!important;color:#c5ff65!important;padding:0 16px 12px!important;margin:0!important}
+@media(max-width:760px){.portal-page .chat-form{flex-direction:row!important}.portal-page .chat-form .whatsapp-send{width:48px!important}}
+
+
+/* WhatsApp typing indicator and responsive send feedback */
+.portal-page .typing-bubble{display:flex!important;align-items:center;gap:5px;min-width:54px;min-height:34px;padding:13px 16px!important}
+.portal-page .typing-bubble span{display:block;width:7px;height:7px;border-radius:50%;background:#b8d6c3;animation:shikshakTyping 1s infinite ease-in-out}
+.portal-page .typing-bubble span:nth-child(2){animation-delay:.15s}
+.portal-page .typing-bubble span:nth-child(3){animation-delay:.3s}
+@keyframes shikshakTyping{0%,60%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-5px);opacity:1}}
+.portal-page .chat-form .whatsapp-send:disabled{opacity:.55;cursor:wait;filter:saturate(.6)}
+.portal-page .chat-form input:disabled{opacity:.72;cursor:wait}
+
+.portal-page .typing-bubble{font-size:24px!important;letter-spacing:4px;line-height:1!important;color:#b8d6c3!important;animation:shikshakTypingPulse 1s ease-in-out infinite}
+@keyframes shikshakTypingPulse{0%,100%{opacity:.45}50%{opacity:1}}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="google" content="notranslate">
+<title>Teacher Login | SHIKSHAK CONSULTANCY</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="teacher-portal.css">
+</head>
+<body class="portal-page">
+<header><a class="brand" href="index.html">SHIKSHAK <span>CONSULTANCY</span><small>A Product of Mishra Industries</small></a><nav><a href="index.html">Home</a><a href="teachers.html">Teacher Portal</a></nav></header>
+<main class="portal-shell">
+  <section class="portal-intro">
+    <p class="eyebrow">TEACHER SELF-SERVICE PORTAL</p>
+    <h1>Find teaching opportunities near you.</h1>
+    <p>Create your teacher account, complete your profile with our guided assistant, and view tuition requirements matching your area, subjects and classes.</p>
+    <ul><li>Email and password login</li><li>Choose your primary and nearby areas</li><li>Parent contact details stay private</li></ul>
+  </section>
+  <section class="portal-card">
+    <div class="portal-tabs" role="tablist">
+      <button type="button" class="portal-tab active" id="showLogin">Login</button>
+      <button type="button" class="portal-tab" id="showRegister">Create Account</button>
+    </div>
+    <form id="loginForm">
+      <h2>Welcome back</h2>
+      <label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" required>
+      <label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required minlength="8">
+      <button class="btn portal-submit" type="submit">Login to Teacher Portal</button>
+    </form>
+    <form id="registerForm" hidden>
+      <h2>Create your teacher account</h2>
+      <label for="regName">Full name</label><input id="regName" autocomplete="name" required>
+      <label for="regPhone">WhatsApp mobile number</label><input id="regPhone" type="tel" inputmode="numeric" autocomplete="tel" pattern="[0-9+ -]{10,16}" required>
+      <label for="regEmail">Email address</label><input id="regEmail" type="email" autocomplete="email" required>
+      <label for="regPassword">Create password</label><input id="regPassword" type="password" autocomplete="new-password" minlength="8" required>
+      <p class="portal-help">Use at least 8 characters. Your mobile number is saved in your private teacher profile.</p>
+      <button class="btn portal-submit" type="submit">Create Account</button>
+    </form>
+    <p id="authMessage" class="portal-message" role="status" aria-live="polite"></p>
+    <p class="portal-footnote">By registering, you agree that SHIKSHAK CONSULTANCY may use your details to manage your teacher profile and share relevant tuition opportunities. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+  </section>
+</main>
+<footer><strong>SHIKSHAK CONSULTANCY</strong><p>A Product of Mishra Industries</p><p>Teacher Support: <a href="https://wa.me/917393811693">7393811693</a></p></footer>
+<script type="module" src="teacher-portal.js"></script>
+</body>
+</html>
