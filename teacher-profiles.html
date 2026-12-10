@@ -398,13 +398,13 @@ function escapeHtml(value){
 function matchesClass(classText, selectedClass){
  if(!selectedClass) return true;
  const text=String(classText||'').toLowerCase();
- const target=Number(String(selectedClass).match(/\\d+/)?.[0]);
+ const target=Number(String(selectedClass).match(/\d+/)?.[0]);
  if(!Number.isFinite(target)) return false;
- const range=text.match(/(?:classes?\\s*)?(\\d+)\\s*[–—-]\\s*(\\d+)/i);
+ const range=text.match(/(?:classes?\s*)?(\d+)\s*[–—-]\s*(\d+)/i);
  if(range) return target>=Number(range[1]) && target<=Number(range[2]);
- const upper=text.match(/up to class\\s*(\\d+)/i);
+ const upper=text.match(/up to class\s*(\d+)/i);
  if(upper) return target<=Number(upper[1]);
- const exact=[...text.matchAll(/class(?:es)?\\s*(\\d+)/gi)].map(match=>Number(match[1]));
+ const exact=[...text.matchAll(/class(?:es)?\s*(\d+)/gi)].map(match=>Number(match[1]));
  return exact.includes(target);
 }
 function renderProfiles(){
@@ -428,7 +428,7 @@ function renderProfiles(){
   const modeText=escapeHtml(t.mode||'To be confirmed');
   const fees=escapeHtml(t.fees||'Contact for details');
   const schedule=escapeHtml(t.schedule||'Schedule subject to confirmation');
-  const photoUrl=typeof t.photo_url==='string' && /^https:\\/\\//i.test(t.photo_url) ? escapeHtml(t.photo_url) : '';
+  const photoUrl=typeof t.photo_url==='string' && /^https:\/\//i.test(t.photo_url) ? escapeHtml(t.photo_url) : '';
   const avatar=photoUrl ? '<img src="'+photoUrl+'" alt="Photo of '+name+'" loading="lazy">' : name.trim().charAt(0).toUpperCase();
   const viewMessage=encodeURIComponent('Hello, please share more details about tutor '+(t.name||'')+' (Profile '+(t.id||'')+').');
   const demoMessage=encodeURIComponent('Hello, I would like to request a free demo with '+(t.name||'')+' (Profile '+(t.id||'')+').');
