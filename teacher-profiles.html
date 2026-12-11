@@ -89,7 +89,7 @@
 <script>
 // Add only tutor profiles that have permission for public display.
 // Keep phone numbers, email addresses and home addresses out of this public directory.
-const tutors = [
+let tutors = [
   {
     "name": "Roshni",
     "id": "T001",
@@ -453,6 +453,35 @@ function renderProfiles(){
  grid.hidden=filtered.length===0;
 }
 ['searchTutor','filterClass','filterSubject','filterMode'].forEach(id=>document.getElementById(id).addEventListener('input',renderProfiles));
+
+// Load newly approved teaching profiles from the isolated Cloudflare portal.
+// The endpoint returns public fields only; phone, email and full address are never requested.
+(async function loadApprovedProfiles(){
+ const endpoint='https://shikshak-stack-poc.munnabhai5808.workers.dev/api/teachers';
+ try{
+  const response=await fetch(endpoint,{headers:{'Accept':'application/json'},cache:'no-store'});
+  if(!response.ok) throw new Error('Directory API unavailable');
+  const data=await response.json();
+  const approved=(data.teachers||[]).map(t=>({
+   id:t.application_code,
+   name:t.full_name,
+   qualification:t.qualification,
+   experience:(Number(t.experience_years)||0)+' years',
+   location:[t.locality,t.city].filter(Boolean).join(', '),
+   subjects:t.subjects,
+   classes:t.classes,
+   mode:t.preferred_mode==='offline'?'Home Tuition':t.preferred_mode==='both'?'Both':'Online',
+   boards:'To be confirmed',
+   fees:'Contact for details',
+   schedule:'Schedule subject to confirmation'
+  }));
+  const seen=new Set(tutors.map(t=>t.id));
+  tutors=tutors.concat(approved.filter(t=>!seen.has(t.id)));
+  renderProfiles();
+ }catch(error){
+  console.warn('Could not refresh approved tutor profiles:',error);
+ }
+})();
 renderProfiles();
 </script>
 <script src="main.js"></script>
