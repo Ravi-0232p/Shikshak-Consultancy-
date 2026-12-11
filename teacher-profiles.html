@@ -390,6 +390,23 @@ const tutors = [
 const grid = document.getElementById('profileGrid');
 const empty = document.getElementById('emptyState');
 const count = document.getElementById('profileCount');
+function escapeHtml(value){
+ return String(value == null ? '' : value).replace(/[&<>"']/g, char => ({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[char]));
+}
+function matchesClass(classText, selectedClass){
+ if(!selectedClass) return true;
+ const text=String(classText||'').toLowerCase();
+ const target=Number(String(selectedClass).match(/\d+/)?.[0]);
+ if(!Number.isFinite(target)) return false;
+ const range=text.match(/(?:classes?\s*)?(\d+)\s*[–—-]\s*(\d+)/i);
+ if(range) return target>=Number(range[1]) && target<=Number(range[2]);
+ const upper=text.match(/up to class\s*(\d+)/i);
+ if(upper) return target<=Number(upper[1]);
+ const exact=[...text.matchAll(/class(?:es)?\s*(\d+)/gi)].map(match=>Number(match[1]));
+ return exact.includes(target);
+}
 function renderProfiles(){
  const q=document.getElementById('searchTutor').value.trim().toLowerCase();
  const cls=document.getElementById('filterClass').value;
@@ -397,23 +414,40 @@ function renderProfiles(){
  const mode=document.getElementById('filterMode').value;
  const filtered=tutors.filter(t=>{
   const hay=[t.name,t.qualification,t.location,t.subjects,t.classes].join(' ').toLowerCase();
-  return (!q||hay.includes(q))&&(!cls||(t.classes||'').includes(cls))&&(!subject||(t.subjects||'').toLowerCase().includes(subject.toLowerCase()))&&(!mode||(t.mode||'').includes(mode)||t.mode==='Both');
+  return (!q||hay.includes(q))&&matchesClass(t.classes,cls)&&(!subject||(t.subjects||'').toLowerCase().includes(subject.toLowerCase()))&&(!mode||(t.mode||'').includes(mode)||t.mode==='Both');
  });
- grid.innerHTML=filtered.map((t,i)=>`
+ grid.innerHTML=filtered.map(t=>{
+  const name=escapeHtml(t.name||'Tutor');
+  const id=escapeHtml(t.id||'');
+  const qualification=escapeHtml(t.qualification||'Qualification shared on request');
+  const experience=escapeHtml(t.experience||'Experience not listed');
+  const location=escapeHtml(t.location||'Location to be confirmed');
+  const classes=escapeHtml(t.classes||'To be confirmed');
+  const subjects=escapeHtml(t.subjects||'To be confirmed');
+  const boards=escapeHtml(t.boards||'To be confirmed');
+  const modeText=escapeHtml(t.mode||'To be confirmed');
+  const fees=escapeHtml(t.fees||'Contact for details');
+  const schedule=escapeHtml(t.schedule||'Schedule subject to confirmation');
+  const photoUrl=typeof t.photo_url==='string' && /^https:\/\//i.test(t.photo_url) ? escapeHtml(t.photo_url) : '';
+  const avatar=photoUrl ? '<img src="'+photoUrl+'" alt="Photo of '+name+'" loading="lazy">' : name.trim().charAt(0).toUpperCase();
+  const viewMessage=encodeURIComponent('Hello, please share more details about tutor '+(t.name||'')+' (Profile '+(t.id||'')+').');
+  const demoMessage=encodeURIComponent('Hello, I would like to request a free demo with '+(t.name||'')+' (Profile '+(t.id||'')+').');
+  return `
  <article class="tutor-card">
-  <div class="tutor-ribbon">TUTOR NETWORK PROFILE · ${t.id||''}</div>
+  <div class="tutor-ribbon">TUTOR NETWORK PROFILE · ${id}</div>
   <div class="tutor-body">
-   <div class="tutor-top"><div class="tutor-avatar">${t.photo_url ? '<img src="'+t.photo_url+'" alt="Photo of '+t.name+'" loading="lazy">' : (t.name||'T').trim().charAt(0).toUpperCase()}</div><div><div class="tutor-name">${t.name}</div><div class="tutor-meta">${t.qualification||'Qualification shared on request'} · ${t.experience||'Experience not listed'}</div><div class="tutor-location">⌖ ${t.location||'Location to be confirmed'}</div></div></div>
+   <div class="tutor-top"><div class="tutor-avatar">${avatar}</div><div><div class="tutor-name">${name}</div><div class="tutor-meta">${qualification} · ${experience}</div><div class="tutor-location">⌖ ${location}</div></div></div>
    <div class="tutor-facts">
-    <div class="tutor-fact">▣ Classes: ${t.classes||'To be confirmed'}</div>
-    <div class="tutor-fact">▤ Subjects: ${t.subjects||'To be confirmed'}</div>
-    <div class="tutor-fact">✦ Boards: ${t.boards||'To be confirmed'}</div>
-    <div class="tutor-fact">◉ Mode: ${t.mode||'To be confirmed'}</div>
+    <div class="tutor-fact">▣ Classes: ${classes}</div>
+    <div class="tutor-fact">▤ Subjects: ${subjects}</div>
+    <div class="tutor-fact">✦ Boards: ${boards}</div>
+    <div class="tutor-fact">◉ Mode: ${modeText}</div>
    </div>
-   <div class="tutor-fee">STARTING FEES <strong>${t.fees||'Contact for details'}</strong><br><small>${t.schedule||'Schedule subject to confirmation'}</small></div>
-   <div class="tutor-actions"><a class="view" href="https://wa.me/917348732205?text=${encodeURIComponent('Hello, please share more details about tutor '+t.name+' (Profile '+(t.id||'')+').')}">View Profile</a><a class="book" href="https://wa.me/917348732205?text=${encodeURIComponent('Hello, I would like to request a free demo with '+t.name+' (Profile '+(t.id||'')+').')}">Book FREE Demo</a></div>
+   <div class="tutor-fee">STARTING FEES <strong>${fees}</strong><br><small>${schedule}</small></div>
+   <div class="tutor-actions"><a class="view" href="https://wa.me/917348732205?text=${viewMessage}">View Profile</a><a class="book" href="https://wa.me/917348732205?text=${demoMessage}">Book FREE Demo</a></div>
   </div>
- </article>`).join('');
+ </article>`;
+ }).join('');
  count.textContent=filtered.length+' tutor profile(s)';
  empty.hidden=filtered.length>0;
  grid.hidden=filtered.length===0;
