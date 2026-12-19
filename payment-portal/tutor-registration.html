@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tutor Registration Payment | SHIKSHAK CONSULTANCY</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f4;color:#202124;font:16px system-ui,Arial}.wrap{max-width:650px;margin:24px auto;padding:16px}.card{background:#fff;border:1px solid #e4e4e0;border-radius:16px;padding:22px}.brand{font-weight:800;letter-spacing:.03em}.orange{color:#f28c28}h1{font-size:24px;margin:18px 0 4px}p{color:#62676d;font-size:14px}label{display:block;font-size:13px;font-weight:650;margin:13px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #d5d7da;border-radius:9px;font:inherit}textarea{min-height:80px}button{width:100%;padding:14px;background:#202124;color:#fff;border:0;border-radius:10px;font-weight:700;margin-top:18px;font-size:15px}button:disabled{opacity:.55}.fee{font-size:28px;font-weight:800;margin:12px 0}.msg{padding:12px;border-radius:9px;background:#fff3e5;margin-top:14px;white-space:pre-wrap}.hidden{display:none!important}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:540px){.grid{grid-template-columns:1fr}}</style></head>
+<body><main class="wrap"><section class="card">
+<div class="brand">शि <span class="orange">SHIKSHAK CONSULTANCY</span></div><p>A Product of Mishra Industries</p>
+<h1>Tutor Registration</h1><p>Complete your tutor details and pay the one-time registration fee.</p>
+<div class="fee">₹299 <span style="font-size:13px;font-weight:500;color:#62676d">INR</span></div>
+<form id="form">
+<div class="grid">
+<div><label>Full name *</label><input name="full_name" required maxlength="120" autocomplete="name"></div>
+<div><label>Age *</label><input name="age" type="number" min="18" max="100" required></div>
+<div><label>Mobile number *</label><input name="phone" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required></div>
+<div><label>Email</label><input name="email" type="email" maxlength="160"></div>
+<div><label>Qualification *</label><input name="qualification" required maxlength="200"></div>
+<div><label>Experience (years)</label><input name="experience_years" type="number" min="0" step=".5" value="0"></div>
+<div><label>Subjects *</label><input name="subjects" required maxlength="1000"></div>
+<div><label>Classes *</label><input name="classes" required maxlength="500"></div>\n<div><label>Locality *</label><input name="locality" required maxlength="120" placeholder="e.g. Dwarka Sector 5"></div>\n<div><label>City *</label><input name="city" required maxlength="120" placeholder="e.g. Delhi"></div>
+<div><label>Teaching mode *</label><select name="preferred_mode"><option value="offline">Offline</option><option value="online">Online</option><option value="both">Both</option></select></div>
+</div>
+<label>Full address *</label><textarea name="address" required maxlength="500"></textarea>
+<label>Teaching profile</label><textarea name="teaching_bio" maxlength="2000"></textarea>
+<label style="font-weight:500"><input type="checkbox" id="consent" required style="width:auto"> I confirm these details are correct and agree to the registration process.</label>
+<button id="pay" type="submit">Pay ₹299 and continue</button>
+</form><div id="msg" class="msg hidden" role="status"></div>
+<p>Payment is processed securely by Razorpay. Registration is complete only after payment verification and secure submission to the tutor application system. Phone and email are kept private.</p>
+</section></main>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script><script>
+const form=document.getElementById('form'),btn=document.getElementById('pay'),msg=document.getElementById('msg');
+function say(t){msg.textContent=t;msg.classList.remove('hidden')}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();if(!form.reportValidity())return;btn.disabled=true;
+ try{
+  const payload=Object.fromEntries(new FormData(form));payload.consent=document.getElementById('consent').checked;
+  const r=await fetch('/api/tutor-registration/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const order=await r.json();if(!r.ok)throw Error(order.error||'Could not start payment.');
+  if(!window.Razorpay)throw Error('Razorpay Checkout did not load. Please retry.');
+  const checkout=new Razorpay({key:order.key_id,amount:order.amount,currency:order.currency,name:order.name,description:order.description,order_id:order.order_id,prefill:{name:payload.full_name,email:payload.email,contact:payload.phone},theme:{color:'#f28c28'},
+   handler:async response=>{
+    try{
+     const vr=await fetch('/api/tutor-registration/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(response)});
+     const result=await vr.json();if(!vr.ok)throw Error(result.error||'Payment verification pending.');
+     say('Payment verified successfully. Reference: '+order.application_ref+'. Your registration is awaiting secure application submission. Please keep this reference.');
+     form.reset();
+    }catch(err){say('Payment was received by checkout, but verification is not confirmed yet. Do not pay again. Reference: '+order.application_ref+'. Please contact SHIKSHAK CONSULTANCY. '+err.message)}
+   },
+   modal:{ondismiss:()=>say('Checkout closed. No registration confirmation has been issued. You can retry payment if no payment was completed.')}
+  });
+  checkout.on('payment.failed',response=>say('Payment failed: '+(response.error?.description||'Please retry.')));
+  checkout.open();
+ }catch(err){say(err.message)}finally{btn.disabled=false}
+});
+</script></body></html>
