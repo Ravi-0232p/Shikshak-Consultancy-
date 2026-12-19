@@ -64,6 +64,8 @@
     <label>Monthly Budget</label>
     <input name="budget" placeholder="e.g. ₹3000–₹5000">
 
+    <label class="consent-option"><input type="checkbox" name="shareWithTutorsConsent" value="yes"> I agree that my anonymised tuition requirement (without my name, phone number or exact address) may be shared with suitable tutors for matching.</label>
+
     <button class="btn" id="submit-btn" type="submit">
       Submit Parent Enquiry
     </button>
@@ -111,7 +113,8 @@ form.addEventListener("submit", async function(event) {
     duration: String(data.get("duration") || ""),
     budget: String(data.get("budget") || ""),
     privacyConsent: data.get("privacyConsent") === "yes",
-    marketingConsent: data.get("marketingConsent") === "yes"
+    marketingConsent: data.get("marketingConsent") === "yes",
+    shareWithTutorsConsent: data.get("shareWithTutorsConsent") === "yes"
   };
   const whatsappMessage = [
     "SHIKSHAK CONSULTANCY - Parent Enquiry",
