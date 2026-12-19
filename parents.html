@@ -98,7 +98,7 @@ form.addEventListener("submit", async function(event) {
   if (!form.reportValidity()) return;
   const data = new FormData(form);
   const phone = String(data.get("parentWhatsApp") || "").trim();
-  const digits = phone.replace(/\\D/g, "");
+  const digits = phone.replace(/\D/g, "");
   if (digits.length < 10 || digits.length > 13) {
     statusBox.textContent = "Please enter a valid WhatsApp number.";
     return;
@@ -131,7 +131,7 @@ form.addEventListener("submit", async function(event) {
     "Timing: " + (payload.timing || "Not specified"),
     "Duration: " + (payload.duration || "Not specified"),
     "Budget: " + (payload.budget || "Not specified")
-  ].join("\\n");
+  ].join("\n");
   const whatsappURL = "https://wa.me/917348732205?text=" + encodeURIComponent(whatsappMessage);
   const whatsappTab = window.open("about:blank", "_blank");
   submitBtn.disabled = true;
