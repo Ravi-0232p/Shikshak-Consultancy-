@@ -94,6 +94,8 @@
 <input id="parentPhone" name="parentPhone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
 <label for="studentName">Student Name *</label>
 <input id="studentName" name="studentName" required maxlength="80">
+<label for="locality">Area / Locality *</label>
+<input id="locality" name="locality" required maxlength="120" placeholder="e.g. Rohini, Dwarka, Noida">
 <label for="classGroup">Class *</label>
 <select id="classGroup" name="classGroup" required>
 <option value="">Select class</option>
@@ -109,6 +111,7 @@
 <input id="availability" name="availability" required placeholder="e.g. Mon–Fri, after 5 PM">
 <label for="notes">Learning Goal / Notes (optional)</label>
 <textarea id="notes" name="notes" rows="3" maxlength="500" placeholder="What should the teacher focus on?"></textarea>
+<label class="consent-option"><input type="checkbox" id="shareWithTutorsConsent"> I agree to share the anonymised tuition requirement (without contact details or exact address) with suitable tutors.</label>
 <button type="submit">Request Free Demo on WhatsApp</button>
 </form>
 <p class="online-note">No fee is charged for the 45-minute introductory demo. Regular class fees are discussed separately and vary by teacher, class and subject. Sending this request does not guarantee a confirmed slot.</p>
@@ -183,33 +186,20 @@
 <p><a href="legal.html">Policies & Legal</a> · <a href="privacy-policy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="grievance.html">Grievance Officer</a> · <a href="index.html">Home</a></p>
 </footer>
 <script>
-document.getElementById("onlineDemoForm").addEventListener("submit", function(event) {
+document.getElementById("onlineDemoForm").addEventListener("submit", async function(event) {
   event.preventDefault();
-  const form = event.currentTarget;
-  if (!form.reportValidity()) return;
-  const phone = document.getElementById("parentPhone").value.trim();
-  if (!/^[0-9]{10}$/.test(phone)) {
-    alert("Please enter a valid 10-digit WhatsApp number.");
-    return;
-  }
-  const fields = [
-    ["Parent / Guardian", "parentName"], ["Parent WhatsApp", "parentPhone"],
-    ["Student", "studentName"], ["Class", "classGroup"], ["Board", "board"],
-    ["Subjects", "subjects"], ["Language", "language"],
-    ["Preferred Days / Demo Time", "availability"], ["Learning Goal", "notes"]
-  ];
-  const lines = ["*ONLINE CLASS – FREE DEMO REQUEST*", "", "*SHIKSHAK CONSULTANCY*"];
-  fields.forEach(([label, id]) => {
-    const value = document.getElementById(id).value.trim();
-    if (value) lines.push(label + ": " + value);
-  });
-  lines.push("Enquiry consent: " + (form.querySelector("[name=privacyConsent]")?.checked ? "Yes" : "No"));
-  lines.push("Optional updates: " + (form.querySelector("[name=marketingConsent]")?.checked ? "Yes" : "No"));
-  lines.push("", "Requesting a FREE 45-minute one-to-one online demo. Please confirm teacher availability and demo timing.");
-  window.location.href = "https://wa.me/917348732205?text=" + encodeURIComponent(lines.join("\n"));
+  const form=event.currentTarget;if(!form.reportValidity())return;
+  const phone=document.getElementById("parentPhone").value.trim();
+  if(!/^[0-9]{10}$/.test(phone)){alert("Please enter a valid 10-digit WhatsApp number.");return;}
+  const privacyConsent=form.querySelector("[name=privacyConsent]")?.checked===true;
+  if(!privacyConsent){alert("Please accept the privacy consent.");return;}
+  const payload={parentName:document.getElementById("parentName").value.trim(),parentWhatsApp:phone,studentName:document.getElementById("studentName").value.trim(),location:document.getElementById("locality").value.trim(),className:document.getElementById("classGroup").value,board:document.getElementById("board").value,subjects:document.getElementById("subjects").value.trim(),language:document.getElementById("language").value,timing:document.getElementById("availability").value.trim(),learningGoal:document.getElementById("notes").value.trim(),privacyConsent,marketingConsent:form.querySelector("[name=marketingConsent]")?.checked===true,shareWithTutorsConsent:document.getElementById("shareWithTutorsConsent").checked};
+  const tab=window.open("about:blank","_blank"),button=form.querySelector('button[type="submit"]'),note=document.querySelector("#demo .online-note");
+  const message=["ONLINE CLASS – FREE DEMO REQUEST","SHIKSHAK CONSULTANCY","Parent: "+payload.parentName,"WhatsApp: "+phone,"Student: "+payload.studentName,"Locality: "+payload.location,"Class: "+payload.className,"Board: "+(payload.board||"Not specified"),"Subjects: "+payload.subjects,"Language: "+payload.language,"Days / Timing: "+payload.timing,"Learning Goal: "+(payload.learningGoal||"Not specified")].join("\n");
+  const url="https://wa.me/917348732205?text="+encodeURIComponent(message);button.disabled=true;button.textContent="Saving enquiry...";
+  try{const response=await fetch("https://shikshak-stack-poc.munnabhai5808.workers.dev/api/parent-enquiries",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||"Could not save enquiry.");note.textContent="Enquiry saved successfully. Complete the WhatsApp message to contact our team.";if(tab)tab.location.href=url;else window.location.href=url;form.reset();}
+  catch(error){note.textContent=error.message+" Please contact parent support directly.";if(tab)tab.close();button.disabled=false;button.textContent="Try Again";}
 });
-
-
 </script>
 
 

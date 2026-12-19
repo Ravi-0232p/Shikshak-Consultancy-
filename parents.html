@@ -64,6 +64,8 @@
     <label>Monthly Budget</label>
     <input name="budget" placeholder="e.g. ₹3000–₹5000">
 
+    <label class="consent-option"><input type="checkbox" name="shareWithTutorsConsent" value="yes"> I agree that my anonymised tuition requirement (without my name, phone number or exact address) may be shared with suitable tutors for matching.</label>
+
     <button class="btn" id="submit-btn" type="submit">
       Submit Parent Enquiry
     </button>
@@ -85,31 +87,21 @@
 </footer>
 
 <script>
-const API = "https://script.google.com/macros/s/AKfycbw4SVIn_jqj2hcW7oyWu8tups_2hRrymQ6rAUADKjvU6vJX1t4gZbJeEiA7xa_pNlKd/exec";
-
+const API = "https://shikshak-stack-poc.munnabhai5808.workers.dev/api/parent-enquiries";
 const form = document.getElementById("parent-form");
 const submitBtn = document.getElementById("submit-btn");
 const statusBox = document.getElementById("form-status");
-
-form.addEventListener("submit", function(event) {
+form.addEventListener("submit", async function(event) {
   event.preventDefault();
-
-  if (!form.checkValidity()) {
-    form.reportValidity();
-    return;
-  }
-
+  if (!form.reportValidity()) return;
   const data = new FormData(form);
   const phone = String(data.get("parentWhatsApp") || "").trim();
-  const digits = phone.replace(/\D/g, "");
-
+  const digits = phone.replace(/\\D/g, "");
   if (digits.length < 10 || digits.length > 13) {
-    alert("Please enter a valid WhatsApp number.");
+    statusBox.textContent = "Please enter a valid WhatsApp number.";
     return;
   }
-
   const payload = {
-    action: "parentEnquiry",
     parentName: String(data.get("parentName") || "").trim(),
     parentWhatsApp: phone,
     location: String(data.get("location") || "").trim(),
@@ -121,68 +113,47 @@ form.addEventListener("submit", function(event) {
     duration: String(data.get("duration") || ""),
     budget: String(data.get("budget") || ""),
     privacyConsent: data.get("privacyConsent") === "yes",
-    marketingConsent: data.get("marketingConsent") === "yes"
+    marketingConsent: data.get("marketingConsent") === "yes",
+    shareWithTutorsConsent: data.get("shareWithTutorsConsent") === "yes"
   };
-
-  const message = [
-    "SHIKSHAK CONSULTANCY - New Parent Enquiry",
-    "",
-    "Parent Name: " + payload.parentName,
+  const whatsappMessage = [
+    "SHIKSHAK CONSULTANCY - Parent Enquiry",
+    "Enquiry ID will be available in our admin CRM.",
+    "Parent: " + payload.parentName,
     "WhatsApp: " + payload.parentWhatsApp,
-    "Location: " + payload.location,
+    "Locality: " + payload.location,
     "Class: " + payload.className,
     "Subjects: " + payload.subjects,
-    "Preference: " + payload.preference,
-    "Days: " + payload.days,
-    "Timing: " + payload.timing,
-    "Duration: " + payload.duration,
-    "Budget: " + payload.budget,
-    "Enquiry consent: " + (payload.privacyConsent ? "Yes" : "No"),
-    "Optional updates: " + (payload.marketingConsent ? "Yes" : "No")
-  ].join("\n");
-
-  const whatsappURL =
-    "https://wa.me/917348732205?text=" +
-    encodeURIComponent(message);
-
+    "Teacher preference: " + (payload.preference || "No preference"),
+    "Days: " + (payload.days || "Not specified"),
+    "Timing: " + (payload.timing || "Not specified"),
+    "Duration: " + (payload.duration || "Not specified"),
+    "Budget: " + (payload.budget || "Not specified")
+  ].join("\\n");
+  const whatsappURL = "https://wa.me/917348732205?text=" + encodeURIComponent(whatsappMessage);
   const whatsappTab = window.open("about:blank", "_blank");
-
   submitBtn.disabled = true;
-  submitBtn.textContent = "Submitting...";
-
-  fetch(API, {
-    method: "POST",
-    mode: "no-cors",
-    headers: {
-      "Content-Type": "text/plain;charset=UTF-8"
-    },
-    body: JSON.stringify(payload),
-    keepalive: true
-  }).then(function() {
-    statusBox.textContent =
-      "Enquiry submission request sent. Please complete your WhatsApp message. We will verify the Sheet record separately.";
-
-    submitBtn.textContent = "Request Submitted";
-
-    if (whatsappTab) {
-      whatsappTab.location.href = whatsappURL;
-    } else {
-      window.location.href = whatsappURL;
-    }
-
-  }).catch(function() {
-    statusBox.textContent =
-      "Submission could not be confirmed. Please contact our team on WhatsApp.";
-
+  submitBtn.textContent = "Saving enquiry...";
+  statusBox.textContent = "Saving your enquiry securely...";
+  try {
+    const response = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok) throw new Error(result.error || "Enquiry could not be saved.");
+    statusBox.textContent = "Enquiry saved successfully. Please send the WhatsApp message to complete contact.";
+    submitBtn.textContent = "Enquiry Saved";
+    if (whatsappTab) whatsappTab.location.href = whatsappURL;
+    else window.location.href = whatsappURL;
+    form.reset();
+  } catch (error) {
+    statusBox.textContent = error.message + " You can still contact our team directly on WhatsApp.";
     submitBtn.disabled = false;
     submitBtn.textContent = "Try Again";
-
-    if (whatsappTab) {
-      whatsappTab.location.href = whatsappURL;
-    } else {
-      window.location.href = whatsappURL;
-    }
-  });
+    if (whatsappTab) whatsappTab.close();
+  }
 });
 </script>
 
