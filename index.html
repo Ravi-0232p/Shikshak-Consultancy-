@@ -218,6 +218,8 @@
     <textarea id="learningGoal" rows="3"
       placeholder="Mention learning needs (optional)"></textarea>
 
+    <label class="consent-option"><input type="checkbox" id="shareWithTutorsConsent"> I agree to share the anonymised tuition requirement (without contact details or exact address) with suitable tutors.</label>
+
     <button type="submit">Request FREE Demo Class</button>
 
     <p class="demo-note">
@@ -284,7 +286,7 @@ document.getElementById("demoForm").addEventListener("submit", async function(e)
   if(!/^[0-9]{10}$/.test(phone)){alert("Please enter a valid 10-digit WhatsApp number.");return;}
   const privacyConsent=form.querySelector("[name=privacyConsent]")?.checked===true;
   if(!privacyConsent){alert("Please accept the privacy consent.");return;}
-  const payload={parentName:parent,parentWhatsApp:phone,studentName:student,location:locality,className,board,subjects,language,timing,learningGoal:goal,privacyConsent,marketingConsent:form.querySelector("[name=marketingConsent]")?.checked===true};
+  const payload={parentName:parent,parentWhatsApp:phone,studentName:student,location:locality,className,board,subjects,language,timing,learningGoal:goal,privacyConsent,marketingConsent:form.querySelector("[name=marketingConsent]")?.checked===true,shareWithTutorsConsent:document.getElementById("shareWithTutorsConsent").checked};
   const status=form.querySelector(".demo-note");
   const tab=window.open("about:blank","_blank");
   const message=["FREE ONLINE DEMO CLASS REQUEST","SHIKSHAK CONSULTANCY","Parent: "+parent,"Parent WhatsApp: "+phone,"Student: "+student,"Locality: "+locality,"Class: "+className,"Board: "+(board||"Not specified"),"Subjects: "+subjects,"Language: "+language,"Timing: "+timing,"Learning needs: "+(goal||"Not specified")].join("\n");
