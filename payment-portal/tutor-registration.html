@@ -14,7 +14,7 @@
 <div><label>Qualification *</label><input name="qualification" required maxlength="200"></div>
 <div><label>Experience (years)</label><input name="experience_years" type="number" min="0" step=".5" value="0"></div>
 <div><label>Subjects *</label><input name="subjects" required maxlength="1000"></div>
-<div><label>Classes *</label><input name="classes" required maxlength="500"></div>
+<div><label>Classes *</label><input name="classes" required maxlength="500"></div>\n<div><label>Locality *</label><input name="locality" required maxlength="120" placeholder="e.g. Dwarka Sector 5"></div>\n<div><label>City *</label><input name="city" required maxlength="120" placeholder="e.g. Delhi"></div>
 <div><label>Teaching mode *</label><select name="preferred_mode"><option value="offline">Offline</option><option value="online">Online</option><option value="both">Both</option></select></div>
 </div>
 <label>Full address *</label><textarea name="address" required maxlength="500"></textarea>
@@ -22,7 +22,7 @@
 <label style="font-weight:500"><input type="checkbox" id="consent" required style="width:auto"> I confirm these details are correct and agree to the registration process.</label>
 <button id="pay" type="submit">Pay ₹299 and continue</button>
 </form><div id="msg" class="msg hidden" role="status"></div>
-<p>Payment is processed securely by Razorpay. Registration is not complete until payment is verified and your application is successfully submitted. Phone and email are kept private.</p>
+<p>Payment is processed securely by Razorpay. Registration is complete only after payment verification and secure submission to the tutor application system. Phone and email are kept private.</p>
 </section></main>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script><script>
 const form=document.getElementById('form'),btn=document.getElementById('pay'),msg=document.getElementById('msg');
