@@ -125,13 +125,13 @@ function renderLeads() {
     const button = document.createElement("button"); button.className = "btn"; button.textContent = "Send Enquiry";
     const messageStatus = document.createElement("p"); messageStatus.className = "note";
     button.onclick = function () {
-      const teacherName = name.value.trim(), teacherPhone = phone.value.trim(), digits = teacherPhone.replace(/\\D/g, "");
+      const teacherName = name.value.trim(), teacherPhone = phone.value.trim(), digits = teacherPhone.replace(/\D/g, "");
       if (!teacherName || !teacherPhone) { alert("Please enter your name and WhatsApp number."); return; }
       if (digits.length < 10 || digits.length > 13) { alert("Please enter a valid WhatsApp number."); return; }
       if (!consent.checked) { alert("Please accept the privacy notice before sending your enquiry."); return; }
       button.disabled = true; button.textContent = "Sending...";
       const payload = {action:"teacherEnquiry",leadId:String(lead.leadId),teacherName:teacherName,teacherWhatsApp:teacherPhone,privacyConsent:true,consentPolicyVersion:"2026-12-02"};
-      const whatsappMessage = "SHIKSHAK CONSULTANCY - Teacher Enquiry\\nLead ID: " + lead.leadId + "\\nTeacher Name: " + teacherName + "\\nTeacher WhatsApp: " + teacherPhone + "\\nPrivacy consent: Yes (2026-12-02)\\nI am interested in this teaching requirement.";
+      const whatsappMessage = "SHIKSHAK CONSULTANCY - Teacher Enquiry\nLead ID: " + lead.leadId + "\nTeacher Name: " + teacherName + "\nTeacher WhatsApp: " + teacherPhone + "\nPrivacy consent: Yes (2026-12-02)\nI am interested in this teaching requirement.";
       const whatsappURL = "https://wa.me/917393811693?text=" + encodeURIComponent(whatsappMessage);
       const whatsappTab = window.open("about:blank", "_blank");
       fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(payload),keepalive:true})
