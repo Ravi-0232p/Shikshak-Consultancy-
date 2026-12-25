@@ -78,3 +78,5 @@ header .mobile-menu-toggle .menu-icon i{display:block;width:18px;height:2px;bord
 .consent-fields .consent-copy{display:block!important;min-width:0!important;color:#e5f0e7!important}
 .consent-fields .consent-copy a{display:inline!important;color:#c5ff65!important;font-weight:800!important;text-decoration:underline!important;text-underline-offset:3px;white-space:normal!important;overflow-wrap:anywhere}
 @media(max-width:420px){.consent-fields{padding:17px 13px!important}.consent-fields .consent-option{font-size:13px!important;line-height:1.6!important;column-gap:10px!important}}
+
+.lead-controls{max-width:760px;margin:0 auto 18px}.lead-controls input{width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--sc-line);border-radius:12px;background:#0b2118;color:var(--sc-text)}.lead-controls input::placeholder{color:var(--sc-muted)}.lead-pagination{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:24px auto}.lead-pagination button{padding:10px 16px;cursor:pointer}.lead-pagination button:disabled{opacity:.45;cursor:not-allowed}.lead-pagination span{color:var(--sc-muted);font-size:14px}
