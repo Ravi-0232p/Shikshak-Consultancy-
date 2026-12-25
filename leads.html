@@ -45,38 +45,66 @@
 <script>
 const API = "https://script.google.com/macros/s/AKfycbw4SVIn_jqj2hcW7oyWu8tups_2hRrymQ6rAUADKjvU6vJX1t4gZbJeEiA7xa_pNlKd/exec";
 
-function showLeads(data) {
+let allLeads = [];
+let currentPage = 1;
+const pageSize = 10;
+let searchTimer = null;
+
+function ensureLeadControls() {
+  if (document.getElementById("lead-search")) return;
+  const status = document.getElementById("status");
+  const search = document.createElement("input");
+  search.id = "lead-search";
+  search.type = "search";
+  search.placeholder = "Search by area, class or subject...";
+  search.setAttribute("aria-label", "Search teaching opportunities");
+  search.setAttribute("autocomplete", "off");
+  search.style.maxWidth = "100%";
+  search.style.margin = "12px 0";
+  const controls = document.createElement("div");
+  controls.className = "lead-controls";
+  controls.appendChild(search);
+  const pagination = document.createElement("nav");
+  pagination.id = "lead-pagination";
+  pagination.setAttribute("aria-label", "Lead pages");
+  pagination.className = "lead-pagination";
+  status.insertAdjacentElement("afterend", controls);
+  document.getElementById("lead-list").insertAdjacentElement("afterend", pagination);
+  search.addEventListener("input", function () {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () {
+      currentPage = 1;
+      renderLeads();
+    }, 250);
+  });
+}
+
+function renderLeads() {
   const status = document.getElementById("status");
   const list = document.getElementById("lead-list");
+  const pagination = document.getElementById("lead-pagination");
+  const query = (document.getElementById("lead-search")?.value || "").trim().toLowerCase();
+  const filtered = allLeads.filter(function(lead) {
+    return [lead.leadId, lead.location, lead.className, lead.subjects, lead.preference, lead.timing, lead.budget]
+      .some(value => String(value || "").toLowerCase().includes(query));
+  });
+  const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  currentPage = Math.min(currentPage, pages);
+  const visible = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  list.replaceChildren();
 
-  if (!data || !data.success) {
-    status.textContent = "Unable to load leads. Please refresh.";
+  if (!filtered.length) {
+    status.textContent = "No matching teaching opportunities. Try another area, class or subject.";
+    pagination.replaceChildren();
     return;
   }
+  status.textContent = "Showing " + ((currentPage - 1) * pageSize + 1) + "–" +
+    Math.min(currentPage * pageSize, filtered.length) + " of " + filtered.length + " teaching opportunities";
 
-  list.innerHTML = "";
-
-  if (!data.leads || !data.leads.length) {
-    status.textContent = "No active leads currently available.";
-    return;
-  }
-
-  status.textContent =
-    data.leads.length + " active teaching opportunities";
-
-  data.leads.forEach(lead => {
+  visible.forEach(lead => {
     const card = document.createElement("article");
-
-    const fields = [
-      ["Lead ID", lead.leadId],
-      ["Location", lead.location],
-      ["Class", lead.className],
-      ["Subjects", lead.subjects],
-      ["Preference", lead.preference],
-      ["Timing", lead.timing],
-      ["Budget", lead.budget]
-    ];
-
+    const fields = [["Location", lead.location],["Class", lead.className],["Subjects", lead.subjects],
+      ["Preference", lead.preference],["Timing", lead.timing],["Budget", lead.budget]];
     fields.forEach(([label, value]) => {
       if (value) {
         const p = document.createElement("p");
@@ -86,123 +114,52 @@ function showLeads(data) {
         card.appendChild(p);
       }
     });
-
-    const nameLabel = document.createElement("label");
-    nameLabel.textContent = "Teacher Name";
-
-    const name = document.createElement("input");
-    name.placeholder = "Enter your full name";
-    name.autocomplete = "name";
-
-    const phoneLabel = document.createElement("label");
-    phoneLabel.textContent = "Teacher WhatsApp Number";
-
-    const phone = document.createElement("input");
-    phone.placeholder = "Enter WhatsApp number";
-    phone.inputMode = "tel";
-    phone.autocomplete = "tel";
-
-    const consentLabel = document.createElement("label");
-    consentLabel.style.display = "block";
-    consentLabel.style.margin = "12px 0";
-    const consent = document.createElement("input");
-    consent.type = "checkbox";
-    consent.required = true;
-    consent.style.width = "auto";
+    const nameLabel = document.createElement("label"); nameLabel.textContent = "Teacher Name";
+    const name = document.createElement("input"); name.placeholder = "Enter your full name"; name.autocomplete = "name";
+    const phoneLabel = document.createElement("label"); phoneLabel.textContent = "Teacher WhatsApp Number";
+    const phone = document.createElement("input"); phone.placeholder = "Enter WhatsApp number"; phone.inputMode = "tel"; phone.autocomplete = "tel";
+    const consentLabel = document.createElement("label"); consentLabel.style.display = "block"; consentLabel.style.margin = "12px 0";
+    const consent = document.createElement("input"); consent.type = "checkbox"; consent.required = true; consent.style.width = "auto";
     consentLabel.append(consent, document.createTextNode(" I agree that SHIKSHAK CONSULTANCY may use my details to respond to this tutor enquiry. "));
-    const policyLink = document.createElement("a");
-    policyLink.href = "privacy-policy.html";
-    policyLink.target = "_blank";
-    policyLink.rel = "noopener";
-    policyLink.textContent = "Privacy Policy";
-    consentLabel.appendChild(policyLink);
-
-    const button = document.createElement("button");
-    button.className = "btn";
-    button.textContent = "Send Enquiry";
-
-    const messageStatus = document.createElement("p");
-    messageStatus.className = "note";
-
+    const policyLink = document.createElement("a"); policyLink.href = "privacy-policy.html"; policyLink.target = "_blank"; policyLink.rel = "noopener"; policyLink.textContent = "Privacy Policy"; consentLabel.appendChild(policyLink);
+    const button = document.createElement("button"); button.className = "btn"; button.textContent = "Send Enquiry";
+    const messageStatus = document.createElement("p"); messageStatus.className = "note";
     button.onclick = function () {
-      const teacherName = name.value.trim();
-      const teacherPhone = phone.value.trim();
-      const digits = teacherPhone.replace(/\D/g, "");
-
-      if (!teacherName || !teacherPhone) {
-        alert("Please enter your name and WhatsApp number.");
-        return;
-      }
-
-      if (digits.length < 10 || digits.length > 13) {
-        alert("Please enter a valid WhatsApp number.");
-        return;
-      }
-
+      const teacherName = name.value.trim(), teacherPhone = phone.value.trim(), digits = teacherPhone.replace(/\\D/g, "");
+      if (!teacherName || !teacherPhone) { alert("Please enter your name and WhatsApp number."); return; }
+      if (digits.length < 10 || digits.length > 13) { alert("Please enter a valid WhatsApp number."); return; }
       if (!consent.checked) { alert("Please accept the privacy notice before sending your enquiry."); return; }
-
-      button.disabled = true;
-      button.textContent = "Sending...";
-
-      const payload = {
-        action: "teacherEnquiry",
-        leadId: String(lead.leadId),
-        teacherName: teacherName,
-        teacherWhatsApp: teacherPhone,
-        privacyConsent: true,
-        consentPolicyVersion: "2026-12-02"
-      };
-
-      const whatsappMessage =
-        "SHIKSHAK CONSULTANCY - Teacher Enquiry\n" +
-        "Lead ID: " + lead.leadId + "\n" +
-        "Teacher Name: " + teacherName + "\n" +
-        "Teacher WhatsApp: " + teacherPhone + "\n" +
-        "Privacy consent: Yes (2026-12-02)\n" +
-        "I am interested in this teaching requirement.";
-
-      const whatsappURL =
-        "https://wa.me/917393811693?text=" +
-        encodeURIComponent(whatsappMessage);
-
-      // Open a tab directly from the user's click.
+      button.disabled = true; button.textContent = "Sending...";
+      const payload = {action:"teacherEnquiry",leadId:String(lead.leadId),teacherName:teacherName,teacherWhatsApp:teacherPhone,privacyConsent:true,consentPolicyVersion:"2026-12-02"};
+      const whatsappMessage = "SHIKSHAK CONSULTANCY - Teacher Enquiry\\nLead ID: " + lead.leadId + "\\nTeacher Name: " + teacherName + "\\nTeacher WhatsApp: " + teacherPhone + "\\nPrivacy consent: Yes (2026-12-02)\\nI am interested in this teaching requirement.";
+      const whatsappURL = "https://wa.me/917393811693?text=" + encodeURIComponent(whatsappMessage);
       const whatsappTab = window.open("about:blank", "_blank");
-
-      // Send the enquiry to Google Apps Script.
-      fetch(API, {
-        method: "POST",
-        mode: "no-cors",
-        headers: {
-          "Content-Type": "text/plain;charset=UTF-8"
-        },
-        body: JSON.stringify(payload),
-        keepalive: true
-      }).then(function () {
-        messageStatus.textContent =
-          "Request sent. Please complete your WhatsApp message. The Sheet record still needs verification.";
-        button.textContent = "Enquiry Sent";
-        if (whatsappTab) {
-          whatsappTab.location.href = whatsappURL;
-        } else {
-          window.location.href = whatsappURL;
-        }
-      }).catch(function () {
-        messageStatus.textContent =
-          "Could not confirm the Sheet submission. Please contact our consultancy on WhatsApp.";
-        button.disabled = false;
-        button.textContent = "Try Again";
-
-        if (whatsappTab) {
-          whatsappTab.location.href = whatsappURL;
-        } else {
-          window.location.href = whatsappURL;
-        }
-      });
+      fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(payload),keepalive:true})
+        .then(function(){messageStatus.textContent="Request sent. Please complete your WhatsApp message. The Sheet record still needs verification.";button.textContent="Enquiry Sent";if(whatsappTab)whatsappTab.location.href=whatsappURL;else window.location.href=whatsappURL;})
+        .catch(function(){messageStatus.textContent="Could not confirm the Sheet submission. Please contact our consultancy on WhatsApp.";button.disabled=false;button.textContent="Try Again";if(whatsappTab)whatsappTab.location.href=whatsappURL;else window.location.href=whatsappURL;});
     };
-
-    card.append(nameLabel, name, phoneLabel, phone, consentLabel, button, messageStatus);
+    card.append(nameLabel,name,phoneLabel,phone,consentLabel,button,messageStatus);
     list.appendChild(card);
   });
+
+  pagination.replaceChildren();
+  if (pages > 1) {
+    const previous = document.createElement("button"); previous.type="button"; previous.textContent="Previous"; previous.disabled=currentPage===1;
+    previous.addEventListener("click",()=>{currentPage--;renderLeads();});
+    const label = document.createElement("span"); label.textContent="Page "+currentPage+" of "+pages; label.setAttribute("aria-live","polite");
+    const next = document.createElement("button"); next.type="button"; next.textContent="Next"; next.disabled=currentPage===pages;
+    next.addEventListener("click",()=>{currentPage++;renderLeads();});
+    pagination.append(previous,label,next);
+  }
+}
+
+function showLeads(data) {
+  const status = document.getElementById("status");
+  if (!data || !data.success) { status.textContent = "Unable to load leads. Please refresh."; return; }
+  allLeads = Array.isArray(data.leads) ? data.leads : [];
+  ensureLeadControls();
+  if (!allLeads.length) { status.textContent = "No active leads currently available."; return; }
+  renderLeads();
 }
 
 const script = document.createElement("script");
